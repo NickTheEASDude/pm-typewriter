@@ -32,13 +32,13 @@ static void vga_setCursor(uint16_t pos) {
 
 void vga_cursUp(void) {
 	const uint16_t oldCurs = vga_getCursor();
-	if (oldCurs < VGA_COLS) return;
+	if (oldCurs - VGA_COLS < 0) return;
 	vga_setCursor(oldCurs - VGA_COLS);
 }
 
 void vga_cursDown(void) {
 	const uint16_t oldCurs = vga_getCursor();
-	if (oldCurs >= VGA_COLS * VGA_ROWS - VGA_COLS) return;
+	if (oldCurs + VGA_COLS >= VGA_COLS * VGA_ROWS) return;
 	vga_setCursor(oldCurs + VGA_COLS);
 }
 
@@ -50,7 +50,7 @@ void vga_cursLeft(void) {
 
 void vga_cursRight(void) {
 	const uint16_t oldCurs = vga_getCursor();
-	if (oldCurs % VGA_COLS >= VGA_COLS - 1) return;
+	if (oldCurs % VGA_COLS == VGA_COLS - 1) return;
 	vga_setCursor(oldCurs + 1);
 }
 
