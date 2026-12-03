@@ -1,4 +1,5 @@
 EXTRA_QEMUFLAGS ?=
+EXTRA_BOCHSFLAGS ?=
 export
 GLOBAL_INC = $(abspath $(dir $(lastword $(MAKEFILE_LIST))))/include
 QEMU_I386 := qemu-system-i386
@@ -7,6 +8,7 @@ TRUNCATE := truncate
 OBJCOPY := objcopy
 CFLAGS = -I$(GLOBAL_INC) -m32 -ffreestanding -nostdlib -fno-pie -fno-pic -fno-builtin -fno-stack-protector
 NASM := nasm
+BOCHS := bochs
 CAT := cat
 DD := dd
 
@@ -33,4 +35,6 @@ disk.img: $(DEPS)
 run: disk.img
 	$(QEMU_I386) $(EXTRA_QEMUFLAGS) -m 100M -drive if=ide,format=raw,file=$< -boot c
 	@reset
+debug: disk.img
+	cd bochs && $(BOCHS) $(EXTRA_BOCHSFLAGS) -dbg_gui
 FORCE:

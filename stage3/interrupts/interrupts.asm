@@ -5,6 +5,7 @@ bits	32
 global	setupPIC
 global	setupIDT
 extern	serial_puts
+extern	vga_puts
 %include	"pic.mac"
 
 section	.bss
@@ -30,11 +31,12 @@ extern	c_%1
 	iret
 %endmacro
 
-exception0:
+exception0: ; division exception
 	enter	0,0
 	pushad
 	push	.msg
 	call	serial_puts
+	call	vga_puts
 	add	esp,4
 	add	DWORD[ebp+4],1
 	popad

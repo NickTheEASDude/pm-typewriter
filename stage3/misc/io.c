@@ -30,6 +30,30 @@ static void vga_setCursor(uint16_t pos) {
 	outb(0x3D5, pos & 0xFF);
 }
 
+void vga_cursUp(void) {
+	const uint16_t oldCurs = vga_getCursor();
+	if (oldCurs < VGA_COLS) return;
+	vga_setCursor(oldCurs - VGA_COLS);
+}
+
+void vga_cursDown(void) {
+	const uint16_t oldCurs = vga_getCursor();
+	if (oldCurs >= VGA_COLS * VGA_ROWS - VGA_COLS) return;
+	vga_setCursor(oldCurs + VGA_COLS);
+}
+
+void vga_cursLeft(void) {
+	const uint16_t oldCurs = vga_getCursor();
+	if (oldCurs % VGA_COLS == 0) return;
+	vga_setCursor(oldCurs - 1);
+}
+
+void vga_cursRight(void) {
+	const uint16_t oldCurs = vga_getCursor();
+	if (oldCurs % VGA_COLS >= VGA_COLS - 1) return;
+	vga_setCursor(oldCurs + 1);
+}
+
 static void vga_scroll(void) {
 	for (uint16_t pos = 0; pos < VGA_COLS * (VGA_ROWS - 1); pos++)
 		VGA_MEM[pos] = VGA_MEM[pos + VGA_COLS];
