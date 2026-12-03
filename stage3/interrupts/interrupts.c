@@ -1,6 +1,6 @@
 #include <stdint.h>
 #include <stdbool.h>
-#include "scancodes.h" // translation, translationUpper, translationCaps, translationUpper
+#include "scancodes.h" // translation, translationUpper
 #include "memory.h"
 #include "io.h"
 
@@ -41,10 +41,6 @@ CL_INTR void c_irq1(void) { // ps2 keyboard
 				break;
 			case 0x58:
 				caps = !caps;
-				if (lShift || rShift)
-					transPoint = (caps ? translationCapsUpper : translationUpper);
-				else
-					transPoint = (caps ? translationCaps : translation);
 				break;
 			case 0x12:
 			case 0x59:
@@ -52,12 +48,15 @@ CL_INTR void c_irq1(void) { // ps2 keyboard
 					lShift = true;
 				if (scancode == 0x59)
 					rShift = true;
-				transPoint = (caps ? translationCapsUpper : translationUpper);
+				transPoint = translationUpper;
 				break;
 			default:;
 				uint8_t character = transPoint[scancode];
-				if (character)
+				if (character) {
+					const bool isLetter = (character | 0x20) >= 'a' && (character | 0x20) <= 'z';
+					if (caps && isLetter) character ^= 0x20;
 					vga_putc(character);
+				}
 			}
 			break;
 		
@@ -67,7 +66,7 @@ CL_INTR void c_irq1(void) { // ps2 keyboard
 			if (scancode == 0x59)
 				rShift = false;
 			if (!lShift && !rShift)
-				transPoint = (caps ? translationCaps : translation);
+				transPoint = translation;
 			state = STATE_NORMAL;
 			break;
 
