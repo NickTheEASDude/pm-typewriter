@@ -86,6 +86,9 @@ void cstart(void) {
 				case 0x5A:
 					vga_putc('\n');
 					break;
+				case 0x71:
+					vga_puts(" \b");
+					break;
 				case 0x75:
 					vga_cursUp();
 					break;
