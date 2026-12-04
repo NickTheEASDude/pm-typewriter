@@ -7,6 +7,7 @@ entry:
 times	87	db	0
 start16:
 	cli
+	mov	BYTE[bootDsk],dl
 	mov	ax,0
 	mov	ds,ax
 	mov	es,ax
@@ -16,7 +17,7 @@ start16:
 	sti
 .retry:	mov	si,disk
 	mov	ah,42h
-	mov	dl,80h
+	mov	dl,BYTE[bootDsk]
 	stc
 	int	13h
 	jc	.retry
@@ -33,6 +34,7 @@ start32:
 	mov	ds,ax
 	mov	es,ax
 	mov	ss,ax
+	movzx	edx,BYTE[bootDsk]
 	jmp	7E00h
 
 disk:	db	10h
@@ -58,5 +60,6 @@ gdt:	dq	0
 	db	0
 gdtDesc:dw	gdtDesc - gdt - 1
 	dd	gdt
+bootDsk:db	0
 pad:	times	510-($-entry)	db	0
 	dw	0AA55h

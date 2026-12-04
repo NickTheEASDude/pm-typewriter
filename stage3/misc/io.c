@@ -94,15 +94,22 @@ void vga_putc(uint8_t character) {
 		vga_scroll();
 		pos = vga_getCursor();
 	}
-	if (character == '\n')
+	switch (character) {
+	case '\n':
 		pos += VGA_COLS - (pos % VGA_COLS);
-	else if (character == '\r')
+		break;
+	case '\r':
 		pos -= pos % VGA_COLS;
-	else if (character == '\b') {
+		break;
+	case '\b':
 		if (pos % VGA_COLS)
 			VGA_MEM[--pos] = 0x700 | ' ';
-	}
-	else {
+		break;
+	case '\t':
+		vga_puts("   ");
+		pos += 4;
+		break;
+	default:
 		VGA_MEM[pos] = 0x700 | character;
 		pos++;
 	}

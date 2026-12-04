@@ -3,10 +3,10 @@ EXTRA_BOCHSFLAGS ?=
 export
 GLOBAL_INC = $(abspath $(dir $(lastword $(MAKEFILE_LIST))))/include
 QEMU_I386 := qemu-system-i386
-NASMFLAGS := -I$(CURDIR)/include -f elf
+NASMFLAGS := -I$(CURDIR)/include -f elf -g -F dwarf
 TRUNCATE := truncate
 OBJCOPY := objcopy
-CFLAGS = -I$(GLOBAL_INC) -m32 -ffreestanding -nostdlib -fno-pie -fno-pic -fno-builtin -fno-stack-protector
+CFLAGS = -I$(GLOBAL_INC) -g -m32 -ffreestanding -nostdlib -fno-pie -fno-pic -fno-builtin -fno-stack-protector
 NASM := nasm
 BOCHS := bochs
 CAT := cat

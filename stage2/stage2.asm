@@ -1,9 +1,9 @@
 bits	32
 org	7E00h
 
-SECBUF	equ	9000h
-DEST	equ	100000h
-START_LBA equ	3
+%define	SECBUF		9000h
+%define	DEST		100000h
+%define	START_LBA	3
 
 start32:
 	cld
