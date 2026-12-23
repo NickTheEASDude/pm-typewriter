@@ -1,4 +1,6 @@
-#include "io.h"
+#include "vga.h"
+#include "serial.h"
+#include "hw.h"
 #include "memory.h"
 #include "state.h"
 #include "scancodes.h"

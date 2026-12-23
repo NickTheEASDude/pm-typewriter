@@ -23,6 +23,8 @@ start16:
 	jc	.retry
 	cli
 	lgdt	[gdtDesc]
+	mov	ax,2401h
+	int	15h
 	mov	eax,cr0
 	or	al,1
 	mov	cr0,eax

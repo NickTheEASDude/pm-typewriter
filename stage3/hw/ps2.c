@@ -1,5 +1,6 @@
 #include <stdint.h>
-#include "io.h"
+#include "serial.h"
+#include "hw.h"
 
 void setupPS2(void) {
 	outb(0x64, 0xAD);

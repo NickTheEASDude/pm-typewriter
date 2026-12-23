@@ -1,56 +1,16 @@
-%define IDT_ENTRIES	256
+%define	IDT_ENTRIES	256
 %define	IDT_SIZE	IDT_ENTRIES*8
 
 bits	32
 global	setupPIC
 global	setupIDT
-extern	serial_puts
-extern	vga_puts
+extern	cpuException
+extern	cpuInterrupt
 %include	"pic.mac"
 
-section	.bss
-align	16
-idt:	resq	256
-
-section	.data
-idtDesc:
-	dw	IDT_SIZE - 1
-	dd	idt
-
-section	.text.interrupts
-%macro CENTRY 2
-extern	c_%1
-%1:
-	pushad
-	cld
-	call	c_%1
-	popad
-%if %2 != 0
-	pout	20h,PIC1_COMMAND
-%endif
-	iret
-%endmacro
-
-exception0: ; division exception
-	enter	0,0
-	pushad
-	push	.msg
-	call	serial_puts
-	call	vga_puts
-	add	esp,4
-	add	DWORD[ebp+4],1
-	popad
-	leave
-	iret
-.msg:	db	"ERROR: CPU Exception (division error), skipping.",10,0
-CENTRY	exception8,0
-CENTRY	irq1,1
-CENTRY	irq4,1
-
-section	.text
-%macro addID 3
-	mov	edi,idt+(%2*8)
-	lea	eax,%1
+%macro	addID	3
+	mov	edi,idt+((%2)*8)
+	lea	eax,DWORD[%1]
 	mov	WORD[edi],ax
 	mov	WORD[edi+2],8h
 	mov	BYTE[edi+4],0
@@ -59,6 +19,59 @@ section	.text
 	mov	WORD[edi+6],ax
 %endmacro
 
+%macro	EXCEPTION_ENTRY	2
+exception_%1:
+%if	%2 == 0
+	push	0
+%endif
+	pushad
+	push	%1
+	lea	eax,[esp+4]
+	push	eax
+	cld
+	call	cpuException
+	add	esp,8
+	and	al,al
+	jz	.return
+	cli
+.loop:	hlt
+	jmp	.loop
+.return:
+	popad
+	add	esp,4
+	iretd
+%endmacro
+
+%macro	INTERRUPT_ENTRY	1
+interrupt_%1:
+	push	0
+	pushad
+	push	%1
+	lea	eax,[esp+4]
+	push	eax
+	cld
+	call	cpuInterrupt
+	add	esp,8
+	mov	al,20h
+%if	%1 > 7
+	out	PIC2_COMMAND,al
+%endif
+	out	PIC1_COMMAND,al
+	popad
+	add	esp,4
+	iretd
+%endmacro
+
+section	.bss
+align	16
+idt:	resq	256
+
+section	.data
+idtDesc:
+	dw	IDT_SIZE-1
+	dd	idt
+
+section	.text
 setupPIC:
 	pout	ICW1_INIT|ICW1_ICW4,PIC1_COMMAND
 	io_wait
@@ -83,11 +96,34 @@ setupPIC:
 setupIDT:
 	push	eax
 	push	edi
-	addID	exception0,0h,0Fh
-	addID	exception8,8h,0Fh
-	addID	irq1,21h,0Eh
-	addID	irq4,24h,0Eh
-	lidt	[idtDesc]
-	pop	eax
+%assign i 0
+%rep	32 ; exceptions
+	addID	exception_%+i,i,0Eh
+%assign	i i+1
+%endrep
+
+%assign	i 0
+%rep	16
+	addID	interrupt_%+i,32+i,0Eh
+%assign	i i+1
+%endrep
+	lidt	DWORD[idtDesc]
 	pop	edi
+	pop	eax
 	ret
+section	.text.interrupts
+%assign	i 0
+%rep	32
+%if	i == 8 || (i >= 10 && i <= 14) || i == 17 || i == 21
+	EXCEPTION_ENTRY	i,1
+%else
+	EXCEPTION_ENTRY	i,0
+%endif
+%assign	i i+1
+%endrep
+
+%assign	i 0
+%rep	16
+	INTERRUPT_ENTRY	i
+%assign	i i+1
+%endrep

@@ -1,18 +1,9 @@
-#include "io.h"
+#include "vga.h"
+#include "hw.h"
 #include <stdint.h>
 #define VGA_COLS 80
 #define VGA_ROWS 25
-#define VGA_MEM ((uint16_t *)0xB8000)
-
-uint8_t inb(uint16_t port) {
-	uint8_t result;
-	asm volatile ("inb %w1, %b0" : "=a" (result) : "Nd" (port));
-	return result;
-}
-
-void outb(uint16_t port, uint8_t val) {
-	asm volatile ("outb %b0, %w1" :: "a" (val), "Nd" (port) : "memory");
-}
+#define VGA_MEM ((uint16_t *) 0xB8000)
 
 static uint16_t vga_getCursor(void) {
 	uint16_t pos = 0;
@@ -63,32 +54,7 @@ static void vga_scroll(void) {
 	vga_setCursor(VGA_COLS * (VGA_ROWS - 1));
 }
 
-void serial_putc(uint8_t character) {
-	while (inb(0x3FD) == 0x20);
-	if (character == '\n') {
-		outb(0x3F8, '\r');
-		while (inb(0x3Fd) == 0x20);
-	}
-	outb(0x3F8, character);
-}
-
-void serial_puts(char *string) {
-	while (*string)
-		serial_putc(*string++);
-}
-
-void serial_puti(int num) {
-	uint8_t buf[100];
-	buf[99] = 0;
-	int point = 98;
-	while (num != 0) {
-		buf[point--] = (num % 10) + 48;
-		num /= 10;
-	}
-	serial_puts(buf + point + 1);
-}
-
-void vga_putc(uint8_t character) {
+void vga_putc(const uint8_t character) {
 	uint16_t pos = vga_getCursor();
 	if (pos / VGA_COLS >= VGA_ROWS) {
 		vga_scroll();
@@ -120,9 +86,10 @@ void vga_putc(uint8_t character) {
 	vga_setCursor(pos);
 }
 
-void vga_puts(char *string) {
-	while (*string)
-		vga_putc(*string++);
+void vga_puts(const char *string) {
+	int i = 0;
+	while (string[i])
+		vga_putc(string[i++]);
 }
 
 void vga_puti(int num) {
