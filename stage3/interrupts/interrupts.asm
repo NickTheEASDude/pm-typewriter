@@ -6,7 +6,7 @@ global	setupPIC
 global	setupIDT
 extern	cpuException
 extern	cpuInterrupt
-%include	"pic.mac"
+%include	"kernel/pic.mac"
 
 %macro	addID	3
 	mov	edi,idt+((%2)*8)
