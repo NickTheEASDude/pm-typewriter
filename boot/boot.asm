@@ -7,7 +7,6 @@ entry:
 times	87	db	0
 start16:
 	cli
-	mov	BYTE[bootDsk],dl
 	mov	ax,0
 	mov	ds,ax
 	mov	es,ax
@@ -15,6 +14,7 @@ start16:
 	mov	ax,7C00h
 	mov	sp,ax
 	sti
+	mov	BYTE[bootDsk],dl
 .retry:	mov	si,disk
 	mov	ah,42h
 	mov	dl,BYTE[bootDsk]

@@ -138,9 +138,9 @@ void cstart(void) {
 			outb(0x3FC, inb(0x3FC) | 0x02);
 			sCharBuf.inhibit = false;
 		}
-		asm volatile ("sti");
-		
-
-		asm volatile ("hlt");
+		if (vScanBuf.head == vScanBuf.tail && sCharBuf.head == sCharBuf.tail)
+			asm volatile ("sti; hlt");
+		else
+			asm volatile ("sti");
 	}
 }

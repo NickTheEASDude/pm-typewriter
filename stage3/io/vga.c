@@ -72,7 +72,7 @@ void vga_putc(const uint8_t character) {
 			VGA_MEM[--pos] = 0x700 | ' ';
 		break;
 	case '\t':
-		vga_puts("   ");
+		vga_puts("    ");
 		pos += 4;
 		break;
 	default:
