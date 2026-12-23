@@ -92,7 +92,7 @@ void vga_puts(const char *string) {
 }
 
 void vga_puti(unsigned int num) {
-	uint8_t buf[100];
+	char buf[100];
 	buf[99] = 0;
 	int point = 98;
 	do {

@@ -1,6 +1,5 @@
 #ifndef SERIAL_H
 #define SERIAL_H
-#include "memory.h"
 #include <stdint.h>
 
 void serial_inhibit(void);
