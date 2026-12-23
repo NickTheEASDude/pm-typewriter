@@ -1,6 +1,6 @@
-#include "io.h"
-#include "serial.h"
-#include "vga.h"
+#include "kernel/io.h"
+#include "kernel/serial.h"
+#include "kernel/vga.h"
 #include <stdint.h>
 
 void kputc(const uint8_t character) {

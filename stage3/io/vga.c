@@ -1,5 +1,5 @@
-#include "vga.h"
-#include "hw.h"
+#include "kernel/vga.h"
+#include "kernel/hw.h"
 #include <stdint.h>
 #define VGA_COLS 80
 #define VGA_ROWS 25

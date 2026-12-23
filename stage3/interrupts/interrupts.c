@@ -1,9 +1,9 @@
-#include "memory.h"
-#include "ringbuf.h"
-#include "io.h"
-#include "hw.h"
-#include "registers.h"
-#include "syscalls.h"
+#include "kernel/memory.h"
+#include "kernel/ringbuf.h"
+#include "kernel/io.h"
+#include "kernel/hw.h"
+#include "kernel/registers.h"
+#include "sys/syscalls.h"
 #include <stdint.h>
 #include <stdbool.h>
 

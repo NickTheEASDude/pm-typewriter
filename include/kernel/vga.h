@@ -1,6 +1,6 @@
 #ifndef VGA_H
 #define VGA_H
-#include "ringbuf.h"
+#include "kernel/ringbuf.h"
 #include <stdint.h>
 
 void vga_cursUp(void);

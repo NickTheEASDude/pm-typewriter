@@ -1,5 +1,5 @@
-#include "serial.h"
-#include "hw.h"
+#include "kernel/serial.h"
+#include "kernel/hw.h"
 #include <stdint.h>
 
 void serial_putc(const uint8_t character) {

@@ -1,9 +1,9 @@
-#include "ps2.h"
-#include "vga.h"
-#include "serial.h"
-#include "memory.h"
-#include "hw.h"
-#include "scancodes.h"
+#include "kernel/ps2.h"
+#include "kernel/vga.h"
+#include "kernel/serial.h"
+#include "kernel/memory.h"
+#include "kernel/hw.h"
+#include "kernel/scancodes.h"
 #include <stdint.h>
 #include <stdbool.h>
 

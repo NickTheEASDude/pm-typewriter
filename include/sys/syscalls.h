@@ -1,6 +1,6 @@
 #ifndef SYSCALLS_H
 #define SYSCALLS_H
-#include "registers.h"
+#include "kernel/registers.h"
 #include <stdint.h>
 #define SYSRET_ERR UINT32_MAX
 

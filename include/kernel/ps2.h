@@ -1,6 +1,6 @@
 #ifndef PS2_H
 #define PS2_H
-#include "ringbuf.h"
+#include "kernel/ringbuf.h"
 #include <stdint.h>
 #include <stdbool.h>
 

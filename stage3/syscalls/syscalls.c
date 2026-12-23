@@ -1,7 +1,7 @@
-#include "syscalls.h"
-#include "registers.h"
-#include "ringbuf.h"
-#include "io.h"
+#include "sys/syscalls.h"
+#include "kernel/registers.h"
+#include "kernel/ringbuf.h"
+#include "kernel/io.h"
 #include <stdint.h>
 #include <stddef.h>
 

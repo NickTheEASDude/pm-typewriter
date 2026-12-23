@@ -1,9 +1,9 @@
-#include "io.h"
-#include "vga.h"
-#include "serial.h"
-#include "hw.h"
-#include "ps2.h"
-#include "ringbuf.h"
+#include "kernel/io.h"
+#include "kernel/vga.h"
+#include "kernel/serial.h"
+#include "kernel/hw.h"
+#include "kernel/ps2.h"
+#include "kernel/ringbuf.h"
 #include <stdint.h>
 
 intrbuf_t sCharBuf;
