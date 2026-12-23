@@ -1,4 +1,4 @@
-#include "sys/syscalls.h"
+#include "kernel/syscalls.h"
 #include "kernel/registers.h"
 #include "kernel/ringbuf.h"
 #include "kernel/io.h"

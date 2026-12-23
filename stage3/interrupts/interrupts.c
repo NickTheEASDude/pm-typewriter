@@ -3,7 +3,7 @@
 #include "kernel/io.h"
 #include "kernel/hw.h"
 #include "kernel/registers.h"
-#include "sys/syscalls.h"
+#include "kernel/syscalls.h"
 #include <stdint.h>
 #include <stdbool.h>
 

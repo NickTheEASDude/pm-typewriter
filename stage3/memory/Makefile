@@ -2,11 +2,13 @@
 	$(CC) $(CFLAGS) -c -o $@ $<
 
 %_asm.o: %.asm
-	$(NASM) $(NASMFLAGS) -o $@ $<
+	$(NASM) $(NASMFLAGS) -MD $(@:.o=.d) -MP -o $@ $<
 
 memory.a: memory_c.o ringbuf_c.o
 	$(AR) scrT $@ $^
 
 .PHONY: clean
 clean:
-	$(RM) *.a *.o
+	$(RM) *.a *.o *.d
+
+-include $(wildcard *.d) 

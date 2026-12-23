@@ -1,7 +1,5 @@
-#ifndef SYSCALLS_H
-#define SYSCALLS_H
-#include "kernel/registers.h"
-#include <stdint.h>
+#ifndef SYS_SYSCALLS_H
+#define SYS_SYSCALLS_H
 #define SYSRET_ERR UINT32_MAX
 
 typedef enum {
@@ -14,7 +12,5 @@ typedef enum {
 	DEVICE_SERIAL,
 	DEVICE_VGA
 } device_t;
-
-uint32_t handleSyscall(register_t *const registers);
 
 #endif
