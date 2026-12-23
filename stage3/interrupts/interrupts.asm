@@ -42,7 +42,7 @@ exception_%1:
 	iretd
 %endmacro
 
-%macro	INTERRUPT_ENTRY	1
+%macro	INTERRUPT_ENTRY	2
 interrupt_%1:
 	push	0
 	pushad
@@ -52,11 +52,13 @@ interrupt_%1:
 	cld
 	call	cpuInterrupt
 	add	esp,8
+%if	%2 == 0
 	mov	al,20h
-%if	%1 > 7
+ %if	%1 > 7 && %1 < 16
 	out	PIC2_COMMAND,al
-%endif
+ %endif
 	out	PIC1_COMMAND,al
+%endif
 	popad
 	add	esp,4
 	iretd
@@ -125,6 +127,6 @@ section	.text.interrupts
 
 %assign	i 0
 %rep	16
-	INTERRUPT_ENTRY	i
+	INTERRUPT_ENTRY	i,0
 %assign	i i+1
 %endrep

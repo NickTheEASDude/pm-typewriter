@@ -1,3 +1,4 @@
+#include "io.h"
 #include "vga.h"
 #include "serial.h"
 #include "hw.h"
@@ -23,8 +24,7 @@ void cstart(void) {
 	vScanBuf.head = 0;
 	vScanBuf.tail = 0;
 	vScanBuf.inhibit = false;
-	vga_puts("Hellorld!\n");
-	serial_puts("\nHellorld!\n");
+	kputs("Hellorld!\n");
 	for (;;) {
 		uint8_t scancode;
 		while (ibufPop(&vScanBuf, &scancode)) {

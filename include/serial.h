@@ -4,6 +4,6 @@
 
 void serial_putc(const uint8_t character);
 void serial_puts(const char *string);
-void serial_puti(int num);
+void serial_puti(unsigned int num);
 
 #endif

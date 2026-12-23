@@ -17,13 +17,13 @@ void serial_puts(const char *string) {
 		serial_putc(string[i++]);
 }
 
-void serial_puti(int num) {
+void serial_puti(unsigned int num) {
 	uint8_t buf[100];
 	buf[99] = 0;
 	int point = 98;
-	while (num != 0) {
+	do {
 		buf[point--] = (num % 10) + 48;
 		num /= 10;
-	}
+	} while (num != 0);
 	serial_puts(buf + point + 1);
 }

@@ -9,6 +9,6 @@ void vga_cursRight(void);
 
 void vga_putc(const uint8_t character);
 void vga_puts(const char *string);
-void vga_puti(int num);
+void vga_puti(unsigned int num);
 
 #endif

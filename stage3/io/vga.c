@@ -73,8 +73,7 @@ void vga_putc(const uint8_t character) {
 		break;
 	case '\t':
 		vga_puts("    ");
-		pos += 4;
-		break;
+		return;
 	default:
 		VGA_MEM[pos] = 0x700 | character;
 		pos++;
@@ -92,13 +91,13 @@ void vga_puts(const char *string) {
 		vga_putc(string[i++]);
 }
 
-void vga_puti(int num) {
+void vga_puti(unsigned int num) {
 	uint8_t buf[100];
 	buf[99] = 0;
 	int point = 98;
-	while (num != 0) {
+	do {
 		buf[point--] = (num % 10) + 48;
 		num /= 10;
-	}
+	} while (num != 0);
 	vga_puts(buf + point + 1);
 }

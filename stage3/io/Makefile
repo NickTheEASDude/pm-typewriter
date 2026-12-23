@@ -4,7 +4,7 @@
 %_asm.o: %.asm
 	$(NASM) $(NASMFLAGS) -o $@ $<
 
-io.a: vga_c.o serial_c.o
+io.a: vga_c.o serial_c.o io_c.o
 	$(AR) scrT $@ $^
 
 .PHONY: clean
