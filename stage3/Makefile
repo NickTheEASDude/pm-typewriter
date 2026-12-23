@@ -1,4 +1,4 @@
-DEPS := main/main.o interrupts/interrupts.a hw/hw.a memory/memory.a io/io.a
+DEPS := main/main.o interrupts/interrupts.a hw/hw.a memory/memory.a io/io.a syscalls/syscalls.a
 .PHONY: all clean FORCE
 
 all: stage3.bin

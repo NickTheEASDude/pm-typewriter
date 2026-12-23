@@ -1,20 +1,18 @@
 #include "memory.h"
 #include "io.h"
 #include "hw.h"
+#include "registers.h"
+#include "syscalls.h"
 #include <stdint.h>
 #include <stdbool.h>
 
 #define CL_INTR __attribute__((section(".text.interrupts")))
-typedef struct {
-	uint32_t edi, esi, ebp, esp, ebx, edx, ecx, eax;
-	uint32_t errCode;
-	uint32_t eip, cs, eflags;
-} __attribute__((packed)) intr_t;
+
 
 extern intrbuf_t sCharBuf;
 extern intrbuf_t vScanBuf;
 
-CL_INTR uint8_t cpuException(intr_t *const info, const uint8_t exceptionNumber) {
+CL_INTR uint8_t cpuException(register_t *const registers, const uint8_t exceptionNumber) {
 	switch (exceptionNumber) {
 	case 0: // division exception, fatal
 		kputs("FATAL: CPU Exception (division error), halting system.\n");
@@ -53,7 +51,7 @@ CL_INTR uint8_t cpuException(intr_t *const info, const uint8_t exceptionNumber) 
 	return 0;
 }
 
-CL_INTR void cpuInterrupt(intr_t *const info, const uint8_t interruptNumber) {
+CL_INTR void cpuInterrupt(register_t *const registers, const uint8_t interruptNumber) {
 	bool aboveHigh;
 	switch (interruptNumber) {
 	case 1: // ps2 keyboard
@@ -78,6 +76,9 @@ CL_INTR void cpuInterrupt(intr_t *const info, const uint8_t interruptNumber) {
 			sCharBuf.inhibit = true;
 		}
 		break;
+	case 0x60: // system call, handled in a separate file
+		  registers->eax = handleSyscall(registers);
+		  break;
 	default:
 		kputs("ERROR: Unhandled interrupt: ");
 		kputi(interruptNumber + 32);

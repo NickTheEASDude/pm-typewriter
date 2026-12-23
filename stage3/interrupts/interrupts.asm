@@ -109,6 +109,7 @@ setupIDT:
 	addID	interrupt_%+i,32+i,0Eh
 %assign	i i+1
 %endrep
+	addID	interrupt_60h,80h,0Eh
 	lidt	DWORD[idtDesc]
 	pop	edi
 	pop	eax
@@ -130,3 +131,5 @@ section	.text.interrupts
 	INTERRUPT_ENTRY	i,0
 %assign	i i+1
 %endrep
+
+	INTERRUPT_ENTRY 60h,1 ; translates to 80h, this will be syscalls
