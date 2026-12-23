@@ -20,7 +20,6 @@ static bool lShift = false;
 static bool rShift = false;
 static bool caps = false;
 static bool capsToggle = true;
-extern intrbuf_t vScanBuf;
 
 static inline void ps2Wait(void) {
 	while (inb(0x64) & 2);
@@ -139,11 +138,12 @@ static char ps2State(uint8_t scancode) {
 		state = STATE_NORMAL;
 		return 0;
 	}
+	return 0;
 }
 
-bool ps2ToChar(char *out) {
+bool ps2ToChar(intrbuf_t *ringBuf, char *out) {
 	uint8_t scancode;
-	while (ibufPop(&vScanBuf, &scancode)) {
+	while (ibufPop(ringBuf, &scancode)) {
 		char character = ps2State(scancode);
 		if (character) {
 			*out = character;

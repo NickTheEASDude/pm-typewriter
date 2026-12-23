@@ -1,6 +1,6 @@
 #include "syscalls.h"
 #include "registers.h"
-#include "memory.h"
+#include "ringbuf.h"
 #include "io.h"
 #include <stdint.h>
 #include <stddef.h>

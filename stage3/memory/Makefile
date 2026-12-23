@@ -4,7 +4,7 @@
 %_asm.o: %.asm
 	$(NASM) $(NASMFLAGS) -o $@ $<
 
-memory.a: memory_c.o
+memory.a: memory_c.o ringbuf_c.o
 	$(AR) scrT $@ $^
 
 .PHONY: clean

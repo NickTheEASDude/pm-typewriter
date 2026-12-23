@@ -3,9 +3,7 @@
 #include "serial.h"
 #include "hw.h"
 #include "ps2.h"
-#include "memory.h"
-#include "state.h"
-#include "scancodes.h"
+#include "ringbuf.h"
 #include <stdint.h>
 
 intrbuf_t sCharBuf;
@@ -21,7 +19,7 @@ void cstart(void) {
 	kputs("Hellorld!\n");
 	for (;;) {
 		char vgaChar;
-		if (ps2ToChar(&vgaChar))
+		while (ps2ToChar(&vScanBuf, &vgaChar))
 			vga_putc(vgaChar);
 		uint8_t serialChar;
 		while (ibufPop(&sCharBuf, &serialChar)) {

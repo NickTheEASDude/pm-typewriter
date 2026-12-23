@@ -1,4 +1,5 @@
 #include "memory.h"
+#include "ringbuf.h"
 #include "io.h"
 #include "hw.h"
 #include "registers.h"
