@@ -1,5 +1,6 @@
 #ifndef SYS_SYSCALLS_H
 #define SYS_SYSCALLS_H
+#include <stdint.h>
 #define SYSRET_ERR UINT32_MAX
 
 typedef enum {
