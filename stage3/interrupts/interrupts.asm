@@ -111,10 +111,11 @@ setupIDT:
 	pop	edi
 	pop	eax
 	ret
+
 section	.text.interrupts
 %assign	i 0
 %rep	32
-%if	i == 8 || (i >= 10 && i <= 14) || i == 17 || i == 21
+%if	i == 8 || (i >= 10 && i <= 14) || i == 17 || i == 21 || i == 29 || i == 30
 	EXCEPTION_ENTRY	i,1
 %else
 	EXCEPTION_ENTRY	i,0

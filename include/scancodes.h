@@ -2,7 +2,7 @@
 #define SCANCODES_H
 #include <stdint.h>
 
-static const uint8_t translation[0x80] = {
+static const uint8_t translation[0x100] = {
 	[0x0E] = '`', [0x16] = '1', [0x1E] = '2', [0x26] = '3', [0x25] = '4',
 	[0x2E] = '5', [0x36] = '6', [0x3D] = '7', [0x3E] = '8', [0x46] = '9',
 	[0x45] = '0', [0x4E] = '-', [0x55] = '=', [0x66] = '\b', [0x0D] = '\t',
@@ -19,7 +19,7 @@ static const uint8_t translation[0x80] = {
 	[0x79] = '+', [0x7A] = '3', [0x7B] = '-', [0x7C] = '*', [0x7D] = '9'
 };
 
-static const uint8_t translationUpper[0x80] = {
+static const uint8_t translationUpper[0x100] = {
 	[0x0E] = '~', [0x16] = '!', [0x1E] = '@', [0x26] = '#', [0x25] = '$',
 	[0x2E] = '%', [0x36] = '^', [0x3D] = '&', [0x3E] = '*', [0x46] = '(',
 	[0x45] = ')', [0x4E] = '_', [0x55] = '+', [0x66] = '\b', [0x0D] = '\t',

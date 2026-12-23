@@ -52,8 +52,8 @@ entry:	lgdt	[gdtDesc]
 	call	setupUART
 	call	setupPS2
 	call	setupIDT
-	sti
 
+	sti
 	cld
 	call	cstart
 	
