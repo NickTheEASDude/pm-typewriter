@@ -55,7 +55,6 @@ entry:	lgdt	[gdtDesc]
 
 	sti
 	cld
-	int 80h
 	call	cstart
 	
 	cli

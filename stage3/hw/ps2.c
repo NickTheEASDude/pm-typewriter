@@ -1,6 +1,26 @@
-#include <stdint.h>
+#include "ps2.h"
+#include "vga.h"
 #include "serial.h"
+#include "memory.h"
 #include "hw.h"
+#include "scancodes.h"
+#include <stdint.h>
+#include <stdbool.h>
+
+typedef enum {
+	STATE_NORMAL,
+	STATE_RELEASE,
+	STATE_EXTEND,
+	STATE_EXTEND_RELEASE
+} ps2state_t;
+
+static ps2state_t state = STATE_NORMAL;
+static const uint8_t *transPoint = translation;
+static bool lShift = false;
+static bool rShift = false;
+static bool caps = false;
+static bool capsToggle = true;
+extern intrbuf_t vScanBuf;
 
 static inline void ps2Wait(void) {
 	while (inb(0x64) & 2);
@@ -39,4 +59,96 @@ void setupPS2(void) {
 	ps2CMD(0x60);
 	ps2Write(config);
 	ps2CMD(0xAE);
+}
+
+static char ps2State(uint8_t scancode) {
+	switch (state) {
+	case STATE_NORMAL:
+		switch (scancode) {
+		case 0xE0:
+			state = STATE_EXTEND;
+			return 0;
+		case 0xF0:
+			state = STATE_RELEASE;
+			return 0;
+		case 0x58:
+			caps ^= capsToggle;
+			capsToggle = false;
+			return 0;
+		case 0x12:
+		case 0x59:
+			if (scancode == 0x12)
+				lShift = true;
+			if (scancode == 0x59)
+				rShift = true;
+			transPoint = translationUpper;
+			return 0;
+		default:;
+			char character = transPoint[scancode];
+			const bool isLetter = (character | 0x20) >= 'a' && (character | 0x20) <= 'z';
+			if (caps && isLetter) character ^= 0x20;
+			return character;
+		}
+	case STATE_RELEASE:
+		switch (scancode) {
+		case 0x12:
+			lShift = false;
+			break;
+		case 0x58:
+			capsToggle = true;
+			break;
+		case 0x59:
+			rShift = false;
+			break;
+		}
+		if (!lShift && !rShift)
+			transPoint = translation;
+		state = STATE_NORMAL;
+		return 0;
+
+	case STATE_EXTEND:
+		if (scancode == 0xF0) {
+			state = STATE_EXTEND_RELEASE;
+			return 0;
+		}
+		state = STATE_NORMAL;
+		switch (scancode) {
+		case 0x4A:
+			return '/';
+		case 0x5A:
+			return '\n';
+		case 0x71:
+			vga_puts(" \b");
+			return 0;
+		case 0x75:
+			vga_cursUp();
+			return 0;
+		case 0x72:
+			vga_cursDown();
+			return 0;
+		case 0x6B:
+			vga_cursLeft();
+			return 0;
+		case 0x74:
+			vga_cursRight();
+			return 0;
+		}
+		return 0;
+	
+	case STATE_EXTEND_RELEASE:
+		state = STATE_NORMAL;
+		return 0;
+	}
+}
+
+bool ps2ToChar(char *out) {
+	uint8_t scancode;
+	while (ibufPop(&vScanBuf, &scancode)) {
+		char character = ps2State(scancode);
+		if (character) {
+			*out = character;
+			return true;
+		}
+	}
+	return false;
 }
