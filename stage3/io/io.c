@@ -4,12 +4,10 @@
 #include "kernel/vga.h"
 #include "kernel/ps2.h"
 #include "kernel/ringbuf.h"
+#include "kernel/globals.h"
 #include "sys/device.h"
 #include <stdint.h>
 #include <stdbool.h>
-
-extern intrbuf_t vScanBuf;
-extern intrbuf_t sCharBuf;
 
 void kputc(const uint8_t character, device_t device) {
 	switch (device) {
@@ -54,7 +52,9 @@ static char serialDecode(uint8_t byte) {
 	case CSI:
 		if (byte >= 0x40 && byte <= 0x7E) {
 			state = NORMAL;
+#if 0 // i'm disabling this at the moment because it's causing more harm than good now that i've refactored a bunch of code
 			ksetCursor(byte);
+#endif
 		}
 		return 0;
 	default:

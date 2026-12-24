@@ -1,12 +1,8 @@
 #include "kernel/syscalls.h"
 #include "kernel/registers.h"
-#include "kernel/ringbuf.h"
 #include "kernel/io.h"
 #include <stdint.h>
 #include <stddef.h>
-
-extern intrbuf_t sCharBuf;
-extern intrbuf_t vScanBuf;
 
 uint32_t handleSyscall(register_t *const registers) {
 	const syscall_t syscallNumber = registers->eax;
@@ -31,11 +27,10 @@ uint32_t handleSyscall(register_t *const registers) {
 			   // ecx is how many bytes we're writing,
 			   // edx is the device
 		const char *buf = (const char *) registers->ebx;
-		const size_t bytesToWrite = registers->ecx;
-		const device_t device = registers->edx;
 
-		uint32_t bytesWritten = 0;
-		return bytesWritten;
+		for (size_t i = 0; i < registers->ecx; i++)
+			kputc(buf[i], registers->edx);
+		return registers->ecx;
 	} default: { // Unimplemented
 		return SYSRET_ERR; // ENOSYS 
 	}}

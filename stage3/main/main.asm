@@ -28,6 +28,9 @@ gdt:	dq	0
 gdtDesc:dw	gdtDesc - gdt - 1
 	dd	gdt
 
+msg:	db	"Hello, world!",10
+msgLen:	equ	$-msg
+
 section	.text.start
 kstart:
 	jmp	entry

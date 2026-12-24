@@ -1,5 +1,4 @@
 #include "kernel/ps2.h"
-#include "kernel/vga.h"
 #include "kernel/memory.h"
 #include "kernel/hw.h"
 #include "kernel/io.h"
@@ -120,6 +119,7 @@ static char ps2State(uint8_t scancode) {
 		case 0x71:
 			kputs(" \b", DEVICE_VGA);
 			return 0;
+#if 0 // i'm disabling this at the moment because it's causing more harm than good now that i've refactored a bunch of code
 		case 0x75:
 			ksetCursor('A');
 			return 0;
@@ -132,6 +132,7 @@ static char ps2State(uint8_t scancode) {
 		case 0x74:
 			ksetCursor('C');
 			return 0;
+#endif
 		}
 		return 0;
 	
