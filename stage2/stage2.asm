@@ -23,6 +23,7 @@ start16:mov	BYTE[bootDsk],dl
 	jbe	.load
 	mov	ax,CHK
 .load:	mov	WORD[chunk],ax
+	mov	dl,BYTE[bootDsk]
 	mov	cx,ax
 	call	dskRead
 	call	unrealEnable
