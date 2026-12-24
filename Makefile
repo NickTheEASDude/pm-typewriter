@@ -8,13 +8,15 @@ TRUNCATE := truncate
 OBJCOPY := objcopy
 CFLAGS = -I$(GLOBAL_INC) -MMD -MP -Wall -Wextra -g -m32 -ffreestanding -nostdlib -fno-pie -fno-pic -fno-builtin -fno-stack-protector -mgeneral-regs-only -fno-tree-loop-distribute-patterns
 BOCHS := bochs
+TOUCH := touch
+MCOPY := mcopy
 MKFS := mkfs
 NASM := nasm
 CAT := cat
 DD := dd
 
 DEPS := boot/boot.bin stage2/stage2.bin stage3/stage3.bin
-.PHONY: all clean run FORCE
+.PHONY: all clean run debug FORCE
 
 all: $(DEPS) disk.img
 
@@ -30,13 +32,16 @@ clean:
 
 disk.img: $(DEPS)
 	test $$(stat -c %s stage3/stage3.bin) -le $$((112 * 512))
-	$(RM) $@
-	$(TRUNCATE) -s 100M $@
-	$(MKFS) -t fat -F 16 -R 128 $@
+	@test -f $@ || echo "gen disk.img"
+	@test -f $@ || $(TRUNCATE) -s 100M $@.tmp
+	@test -f $@ || $(MKFS) -t fat -F 16 -R 128 $@.tmp 
+	@test -f $@ || mv $@.tmp $@
 	$(DD) if=boot/boot.bin of=$@ bs=1 count=3 conv=notrunc
 	$(DD) if=boot/boot.bin of=$@ bs=1 skip=62 seek=62 conv=notrunc
 	$(DD) if=stage2/stage2.bin of=$@ bs=512 seek=1 conv=notrunc
 	$(DD) if=stage3/stage3.bin of=$@ bs=512 seek=16 conv=notrunc
+	$(MCOPY) -o -i $@ stage3/stage3.bin ::KERNEL.BIN
+	$(TOUCH) $@
 
 run: disk.img
 	$(QEMU_I386) $(EXTRA_QEMUFLAGS) -m 100M -drive if=ide,format=raw,file=$< -boot c
