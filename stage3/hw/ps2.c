@@ -1,9 +1,10 @@
 #include "kernel/ps2.h"
 #include "kernel/vga.h"
-#include "kernel/serial.h"
 #include "kernel/memory.h"
 #include "kernel/hw.h"
+#include "kernel/io.h"
 #include "kernel/scancodes.h"
+#include "sys/device.h"
 #include <stdint.h>
 #include <stdbool.h>
 
@@ -51,7 +52,7 @@ void setupPS2(void) {
 	config &= 0b10111100;
 	ps2CMD(0xAA);
 	if (ps2Read() != 0x55) {
-		serial_puts("WARNING: PS/2 self-test failed, keyboard will not work.\n");
+		kputs("WARNING: PS/2 self-test failed, keyboard will not work.\n", DEVICE_ALL);
 		return;
 	}
 	config |= 1;
@@ -117,7 +118,7 @@ static char ps2State(uint8_t scancode) {
 		case 0x5A:
 			return '\n';
 		case 0x71:
-			vga_puts(" \b");
+			kputs(" \b", DEVICE_VGA);
 			return 0;
 		case 0x75:
 			vga_cursUp();

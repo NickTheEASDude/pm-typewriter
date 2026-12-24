@@ -4,6 +4,7 @@
 #include "kernel/hw.h"
 #include "kernel/ps2.h"
 #include "kernel/ringbuf.h"
+#include "sys/device.h"
 #include <stdint.h>
 
 intrbuf_t sCharBuf;
@@ -16,23 +17,23 @@ void cstart(void) {
 	vScanBuf.head = 0;
 	vScanBuf.tail = 0;
 	vScanBuf.inhibit = false;
-	kputs("Hellorld!\n");
+	kputs("Hellorld!\n", DEVICE_ALL);
 	for (;;) {
 		char vgaChar;
 		while (ps2ToChar(&vScanBuf, &vgaChar))
-			vga_putc(vgaChar);
+			kputc(vgaChar, DEVICE_VGA);
 		uint8_t serialChar;
 		while (ibufPop(&sCharBuf, &serialChar)) {
 			switch (serialChar) {
 			case '\r':
-				serial_putc('\n');
+				kputc('\n', DEVICE_SERIAL);
 				break;
 			case '\b':
 			case 0x7F: // DEL
-				serial_puts("\b \b");
+				kputs("\b \b", DEVICE_SERIAL);
 				break;
 			default:
-				serial_putc(serialChar);
+				kputc(serialChar, DEVICE_SERIAL);
 			}
 		}
 		

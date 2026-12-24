@@ -10,20 +10,3 @@ void serial_putc(const uint8_t character) {
 	}
 	outb(0x3F8, character);
 }
-
-void serial_puts(const char *string) {
-	int i = 0;
-	while (string[i])
-		serial_putc(string[i++]);
-}
-
-void serial_puti(unsigned int num) {
-	char buf[100];
-	buf[99] = 0;
-	int point = 98;
-	do {
-		buf[point--] = (num % 10) + 48;
-		num /= 10;
-	} while (num != 0);
-	serial_puts(buf + point + 1);
-}

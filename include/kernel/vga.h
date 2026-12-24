@@ -12,7 +12,5 @@ void vga_inhibit(intrbuf_t *buf);
 void vga_resume(intrbuf_t *buf);
 
 void vga_putc(const uint8_t character);
-void vga_puts(const char *string);
-void vga_puti(unsigned int num);
 
 #endif

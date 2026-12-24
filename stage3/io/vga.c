@@ -1,5 +1,7 @@
 #include "kernel/vga.h"
 #include "kernel/hw.h"
+#include "kernel/io.h"
+#include "sys/device.h"
 #include <stdint.h>
 #define VGA_COLS 80
 #define VGA_ROWS 25
@@ -72,7 +74,7 @@ void vga_putc(const uint8_t character) {
 			VGA_MEM[--pos] = 0x700 | ' ';
 		break;
 	case '\t':
-		vga_puts("    ");
+		kputs("    ", DEVICE_VGA);
 		return;
 	default:
 		VGA_MEM[pos] = 0x700 | character;
@@ -83,21 +85,4 @@ void vga_putc(const uint8_t character) {
 		pos = vga_getCursor();
 	}
 	vga_setCursor(pos);
-}
-
-void vga_puts(const char *string) {
-	int i = 0;
-	while (string[i])
-		vga_putc(string[i++]);
-}
-
-void vga_puti(unsigned int num) {
-	char buf[100];
-	buf[99] = 0;
-	int point = 98;
-	do {
-		buf[point--] = (num % 10) + 48;
-		num /= 10;
-	} while (num != 0);
-	vga_puts(buf + point + 1);
 }

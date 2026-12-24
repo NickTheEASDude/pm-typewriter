@@ -48,7 +48,7 @@ mouse: type=ps2, enabled=false, toggle=ctrl+mbutton
 speaker: enabled=true, mode=system
 parport1: enabled=true, file=none
 parport2: enabled=false
-com1: enabled=true, mode=socket-server, dev=localhost:8080
+com1: enabled=false, mode=socket-server, dev=localhost:8080
 com2: enabled=false
 com3: enabled=false
 com4: enabled=false
