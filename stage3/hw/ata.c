@@ -6,7 +6,7 @@
 static bool ATA_checkBusy(const ATA_DISK *disk) {
 	for (uint32_t attempts = 0; attempts < 1000000; attempts++) {
 		uint8_t status = inb(disk->ioBase + ATA_REG_STATUS);
-		if (status = 0xFF) return false;
+		if (status == 0xFF) return false;
 		if (!(status & ATA_STAT_BUSY)) return true;
 	}
 	return false;
