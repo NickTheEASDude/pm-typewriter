@@ -27,7 +27,7 @@ uint32_t handleSyscall(register_t *const registers) {
 			   // ecx is how many bytes we're writing,
 			   // edx is the device
 		const char *buf = (const char *) registers->ebx;
-
+		if (registers->edx > DEVICE_MAX) return SYSRET_ERR - 1; // EINVALDEV
 		for (size_t i = 0; i < registers->ecx; i++)
 			kputc(buf[i], registers->edx);
 		return registers->ecx;

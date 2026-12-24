@@ -4,6 +4,7 @@
 #include "kernel/hw.h"
 #include "kernel/ps2.h"
 #include "kernel/ringbuf.h"
+#include "kernel/globals.h"
 #include "sys/device.h"
 #include <stdint.h>
 
