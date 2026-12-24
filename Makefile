@@ -7,8 +7,9 @@ NASMFLAGS := -I$(CURDIR)/include -f elf -g -F dwarf
 TRUNCATE := truncate
 OBJCOPY := objcopy
 CFLAGS = -I$(GLOBAL_INC) -MMD -MP -Wall -Wextra -g -m32 -ffreestanding -nostdlib -fno-pie -fno-pic -fno-builtin -fno-stack-protector -mgeneral-regs-only -fno-tree-loop-distribute-patterns
-NASM := nasm
 BOCHS := bochs
+MKFS := mkfs
+NASM := nasm
 CAT := cat
 DD := dd
 
@@ -28,9 +29,14 @@ clean:
 	$(RM) disk.img
 
 disk.img: $(DEPS)
+	test $$(stat -c %s stage3/stage3.bin) -le $$((112 * 512))
 	$(RM) $@
 	$(TRUNCATE) -s 100M $@
-	$(CAT) $(DEPS) | $(DD) of=$@ conv=notrunc
+	$(MKFS) -t fat -F 16 -R 128 $@
+	$(DD) if=boot/boot.bin of=$@ bs=1 count=3 conv=notrunc
+	$(DD) if=boot/boot.bin of=$@ bs=1 skip=62 seek=62 conv=notrunc
+	$(DD) if=stage2/stage2.bin of=$@ bs=512 seek=1 conv=notrunc
+	$(DD) if=stage3/stage3.bin of=$@ bs=512 seek=16 conv=notrunc
 
 run: disk.img
 	$(QEMU_I386) $(EXTRA_QEMUFLAGS) -m 100M -drive if=ide,format=raw,file=$< -boot c
