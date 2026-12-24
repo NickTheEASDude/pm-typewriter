@@ -16,10 +16,10 @@ uint32_t handleSyscall(register_t *const registers) {
 		switch (device) {
 		case DEVICE_SERIAL:
 			break;
-		case DEVICE_VGA:
+		case DEVICE_PS2:
 			break;
 		default:
-			return SYSRET_ERR - 1; // EINVALDEV
+			return SYSRET_EINVALDEV;
 		}
 		uint32_t bytesRead = 0;
 		return bytesRead;
@@ -27,11 +27,17 @@ uint32_t handleSyscall(register_t *const registers) {
 			   // ecx is how many bytes we're writing,
 			   // edx is the device
 		const char *buf = (const char *) registers->ebx;
-		if (registers->edx > DEVICE_MAX) return SYSRET_ERR - 1; // EINVALDEV
-		for (size_t i = 0; i < registers->ecx; i++)
-			kputc(buf[i], registers->edx);
-		return registers->ecx;
+		const device_t device = registers->edx;
+		switch (device) {
+		case DEVICE_SERIAL:
+		case DEVICE_VGA:
+			for (size_t i = 0; i < registers->ecx; i++)
+				kputc(buf[i], device);
+			return registers->ecx;
+		default:
+			return SYSRET_EINVALDEV;
+		}
 	} default: { // Unimplemented
-		return SYSRET_ERR; // ENOSYS 
+		return SYSRET_ENOSYS;
 	}}
 }

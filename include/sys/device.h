@@ -5,8 +5,7 @@ typedef enum {
 	DEVICE_ALL,
 	DEVICE_SERIAL,
 	DEVICE_VGA,
-	DEVICE_PS2,
-	DEVICE_MAX // this is for internal use only
+	DEVICE_PS2
 } device_t;
 
 #endif
