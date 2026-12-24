@@ -29,6 +29,7 @@ clean:
 	\
 	done
 	$(RM) disk.img
+	$(RM) disk.img.tmp
 
 disk.img: $(DEPS)
 	test $$(stat -c %s stage3/stage3.bin) -le $$((112 * 512))

@@ -4,7 +4,7 @@
 %_asm.o: %.asm
 	$(NASM) $(NASMFLAGS) -MD $(@:.o=.d) -MP -o $@ $<
 
-hw.a: hw_c.o uart_c.o ps2_c.o
+hw.a: hw_c.o uart_c.o ps2_c.o ata_c.o
 	$(AR) scrT $@ $^
 
 .PHONY: clean

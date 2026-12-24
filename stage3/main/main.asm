@@ -33,11 +33,11 @@ msgLen:	equ	$-msg
 
 section	.text.start
 kstart:
-	jmp	entry
+	jmp	short	entry
 diskSize:
 	dw	sectorCount
 entry:	lgdt	[gdtDesc]
-	jmp	08h:.reload
+	jmp	far	08h:.reload
 .reload:
 	mov	ax,10h
 	mov	ds,ax
