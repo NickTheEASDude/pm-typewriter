@@ -29,13 +29,12 @@ uint32_t handleSyscall(register_t *const registers) {
 		const char *buf = (const char *) registers->ebx;
 		const device_t device = registers->edx;
 		switch (device) {
-		case DEVICE_SERIAL:
-		case DEVICE_VGA:
+		case DEVICE_PS2:
+			return SYSRET_EINVALDEV;
+		default:
 			for (size_t i = 0; i < registers->ecx; i++)
 				kputc(buf[i], device);
 			return registers->ecx;
-		default:
-			return SYSRET_EINVALDEV;
 		}
 	} default: { // Unimplemented
 		return SYSRET_ENOSYS;
