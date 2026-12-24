@@ -8,9 +8,6 @@ void vga_cursDown(void);
 void vga_cursLeft(void);
 void vga_cursRight(void);
 
-void vga_inhibit(intrbuf_t *buf);
-void vga_resume(intrbuf_t *buf);
-
 void vga_putc(const uint8_t character);
 
 #endif

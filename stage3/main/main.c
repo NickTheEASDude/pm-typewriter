@@ -19,37 +19,8 @@ void cstart(void) {
 	vScanBuf.inhibit = false;
 	kputs("Hellorld!\n", DEVICE_ALL);
 	for (;;) {
-		char vgaChar;
-		while (ps2ToChar(&vScanBuf, &vgaChar))
-			kputc(vgaChar, DEVICE_VGA);
-		uint8_t serialChar;
-		while (ibufPop(&sCharBuf, &serialChar)) {
-			switch (serialChar) {
-			case '\r':
-				kputc('\n', DEVICE_SERIAL);
-				break;
-			case '\b':
-			case 0x7F: // DEL
-				kputs("\b \b", DEVICE_SERIAL);
-				break;
-			default:
-				kputc(serialChar, DEVICE_SERIAL);
-			}
-		}
-		
-		asm volatile ("cli");
-		if (vScanBuf.inhibit) {
-			outb(0x21, inb(0x21) & ~0x02);
-			vScanBuf.inhibit = false;
-		}
-		
-		if (sCharBuf.inhibit) {
-			outb(0x3FC, inb(0x3FC) | 0x02);
-			sCharBuf.inhibit = false;
-		}
-		if (vScanBuf.head == vScanBuf.tail && sCharBuf.head == sCharBuf.tail)
-			asm volatile ("sti; hlt");
-		else
-			asm volatile ("sti");
+		int receivedChar = kgetc(DEVICE_ALL);
+		if (receivedChar == '\b') kputs("\b \b", DEVICE_ALL);
+		else kputc(receivedChar, DEVICE_ALL);
 	}
 }
