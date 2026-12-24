@@ -4,7 +4,7 @@
 #include <stdint.h>
 #define SYSRET_ERR UINT32_MAX
 #define SYSRET_ENOSYS SYSRET_ERR
-#define SYSRET_EINVALDEV SYSRET_ERR-1
+#define SYSRET_EINVALDEV (SYSRET_ERR - 1)
 
 
 typedef enum {
