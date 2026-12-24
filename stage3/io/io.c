@@ -45,15 +45,36 @@ void kputi(unsigned int number, device_t device) {
 	kputs(buf + point + 1, device);
 }
 
+static char serialDecode(uint8_t byte) {
+	static enum { NORMAL, ESC, CSI } state = NORMAL;
+	switch (state) {
+	case ESC:
+		state = (byte == '[') ? CSI : NORMAL;
+		return 0;
+	case CSI:
+		if (byte >= 0x40 && byte <= 0x7E) {
+			state = NORMAL;
+			ksetCursor(byte);
+		}
+		return 0;
+	default:
+		if (byte == 0x1B) {
+			state = ESC;
+			return 0;
+		}
+		return (byte == '\r') ? '\n' : (byte == 0x7F) ? '\b' : byte;
+	}
+}
+
 static bool kgetcInternal(device_t device, char *character) {
 	switch (device) {
 	case DEVICE_PS2:
 		return ps2ToChar(&vScanBuf, character) ? true : false;
 	case DEVICE_SERIAL: {
 		uint8_t byte;
-		if (ibufPop(&sCharBuf, &byte)) {
-			*character = (byte == '\r') ? '\n' : (byte == 0x7F) ? '\b' : byte;
-			return true;
+		while (ibufPop(&sCharBuf, &byte)) {
+			*character = serialDecode(byte);
+			if (*character) return true;
 		}
 		return false;
 	} default:
@@ -83,7 +104,7 @@ int kgetc(device_t device) {
 	for (;;) {
 		bool haveChar;
 		if (device == DEVICE_ALL)
-			haveChar = kgetcInternal(DEVICE_SERIAL, &character) | kgetcInternal(DEVICE_PS2, &character);
+			haveChar = kgetcInternal(DEVICE_SERIAL, &character) || kgetcInternal(DEVICE_PS2, &character);
 		else
 			haveChar = kgetcInternal(device, &character);
 		bufResume();
@@ -93,4 +114,25 @@ int kgetc(device_t device) {
 	}
 	asm volatile ("push %0; popf" :: "r" (flags) : "memory", "cc");
 	return (uint8_t) character;
+}
+
+void ksetCursor(const char direction) {
+	switch (direction) {
+	case 'A':
+		vga_cursUp();
+		break;
+	case 'B':
+		vga_cursDown();
+		break;
+	case 'C':
+		vga_cursRight();
+		break;
+	case 'D':
+		vga_cursLeft();
+		break;
+	default:
+		return;
+	}
+	kputs("\x1b[", DEVICE_SERIAL);
+	kputc(direction, DEVICE_SERIAL);
 }

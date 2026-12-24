@@ -121,16 +121,16 @@ static char ps2State(uint8_t scancode) {
 			kputs(" \b", DEVICE_VGA);
 			return 0;
 		case 0x75:
-			vga_cursUp();
+			ksetCursor('A');
 			return 0;
 		case 0x72:
-			vga_cursDown();
+			ksetCursor('B');
 			return 0;
 		case 0x6B:
-			vga_cursLeft();
+			ksetCursor('D');
 			return 0;
 		case 0x74:
-			vga_cursRight();
+			ksetCursor('C');
 			return 0;
 		}
 		return 0;

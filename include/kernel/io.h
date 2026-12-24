@@ -11,4 +11,5 @@ void kputi(unsigned int number, device_t device);
 int kgetc(device_t device);
 int kgetln(char *const buf, const size_t size, device_t device);
 
+void ksetCursor(const char direction);
 #endif
