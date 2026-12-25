@@ -37,7 +37,7 @@ int kputs(const char *string, device_t device) {
 
 static int kputiInternal(uint32_t num, int32_t width, uint8_t fill, uint8_t base, bool sign, bool caps, device_t device) {
 	int count = 0;
-	char *characters = caps ? "0123456789ABCDEF" : "0123456789abcdef";
+	const char *characters = caps ? "0123456789ABCDEF" : "0123456789abcdef";
 	char buf[100];
 	int point = 99;
 	buf[point] = 0;
