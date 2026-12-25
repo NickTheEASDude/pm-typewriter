@@ -6,6 +6,11 @@
 #include "kernel/ringbuf.h"
 #include "kernel/globals.h"
 #include "sys/device.h"
+#include "kernel/ata.h"
+#include "kernel/disk.h"
+#include "kernel/fat.h"
+#include "kernel/memory.h"
+#include "kernel/progctl.h"
 #include <stdint.h>
 
 intrbuf_t sCharBuf;
@@ -19,6 +24,7 @@ void cstart(void) {
 	vScanBuf.tail = 0;
 	vScanBuf.inhibit = false;
 	kputs("Hellorld!\n", DEVICE_ALL);
+	
 	for (;;) {
 		int receivedChar = kgetc(DEVICE_ALL);
 		if (receivedChar == '\b') kputs("\b \b", DEVICE_ALL);

@@ -15,7 +15,7 @@ NASM := nasm
 CAT := cat
 DD := dd
 
-DEPS := boot/boot.bin stage2/stage2.bin stage3/stage3.bin
+DEPS := boot/boot.bin stage2/stage2.bin kernel/kernel.bin
 .PHONY: all clean run debug FORCE
 
 all: $(DEPS) disk.img
@@ -32,7 +32,7 @@ clean:
 	$(RM) disk.img.tmp
 
 disk.img: $(DEPS)
-	test $$(stat -c %s stage3/stage3.bin) -le $$((112 * 512))
+	test $$(stat -c %s kernel/kernel.bin) -le $$((112 * 512))
 	@test -f $@ || echo "gen disk.img"
 	@test -f $@ || $(TRUNCATE) -s 100M $@.tmp
 	@test -f $@ || $(MKFS) -t fat -F 16 -R 128 $@.tmp 
@@ -40,8 +40,8 @@ disk.img: $(DEPS)
 	$(DD) if=boot/boot.bin of=$@ bs=1 count=3 conv=notrunc
 	$(DD) if=boot/boot.bin of=$@ bs=1 skip=62 seek=62 conv=notrunc
 	$(DD) if=stage2/stage2.bin of=$@ bs=512 seek=1 conv=notrunc
-	$(DD) if=stage3/stage3.bin of=$@ bs=512 seek=16 conv=notrunc
-	$(MCOPY) -o -i $@ stage3/stage3.bin ::KERNEL.BIN
+	$(DD) if=kernel/kernel.bin of=$@ bs=512 seek=16 conv=notrunc
+	$(MCOPY) -o -i $@ kernel/kernel.bin ::KERNEL.BIN
 	$(TOUCH) $@
 
 run: disk.img
