@@ -70,10 +70,11 @@ int kputi(uint32_t number, device_t device) {
 __attribute__((format(printf, 2, 3))) int kprintf(device_t device, const char *restrict format, ...) {
 	va_list args;
 	va_start(args, format);
-	uint32_t count = 0;
+	int count = 0;
 	while (*format) {
 		if (*format != '%') {
 			kputc(*format++, device);
+			count++;
 			continue;
 		}
 		const char *formatStart = format++;
