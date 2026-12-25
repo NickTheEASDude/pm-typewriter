@@ -1,7 +1,9 @@
 .PHONY: all clean
 all: stage2.bin
 stage2.bin: stage2.asm
-	$(NASM) -f bin -o $@ $<
+	$(NASM) -MD stage2.bin.d -MP -f bin -o $@ $<
 
 clean:
-	$(RM) *.bin
+	$(RM) *.bin *.d
+
+-include stage2.bin.d
