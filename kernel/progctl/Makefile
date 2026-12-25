@@ -4,7 +4,7 @@
 %_asm.o: %.asm
 	$(NASM) $(NASMFLAGS) -MD $(@:.o=.d) -MP -o $@ $<
 
-progctl.a: progctl_asm.o
+progctl.a: progctl_c.o progctl_asm.o
 	$(AR) scrT $@ $^
 
 .PHONY: clean

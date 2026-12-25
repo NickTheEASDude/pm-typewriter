@@ -12,15 +12,15 @@ uint32_t handleSyscall(register_t *const registers) {
 			  // ecx is the buf size,
 		char *const buf = (char *) registers->ebx;
 		const size_t size = registers->ecx;
+		uint32_t bytesRead;
 		switch (deviceInput) {
 		case DEVICE_SERIAL:
-			break;
 		case DEVICE_PS2:
+			bytesRead = kgetln(buf, size, deviceInput, deviceOutput);
 			break;
 		default:
 			return SYSRET_EINVALDEV;
 		}
-		uint32_t bytesRead = 0;
 		return bytesRead;
 	} case SYS_OUTPUT: { // ebx = pointer to input buffer,
 			   // ecx is how many bytes we're writing,

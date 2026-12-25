@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-static bool ATA_checkBusy(const ATA_DISK *disk) {
+static bool ATA_checkBusy(const ATA_disk *disk) {
 	for (uint32_t attempts = 0; attempts < 1000000; attempts++) {
 		uint8_t status = inb(disk->ioBase + ATA_REG_STATUS);
 		if (status == 0xFF) return false;
@@ -12,7 +12,7 @@ static bool ATA_checkBusy(const ATA_DISK *disk) {
 	return false;
 }
 
-static bool ATA_waitData(const ATA_DISK *disk) {
+static bool ATA_waitData(const ATA_disk *disk) {
 	for (int i = 0; i < 4; i++)
 		inb(disk->ctrlBase);
 	for (uint32_t attempts = 0; attempts < 1000000; attempts++) {
@@ -24,7 +24,7 @@ static bool ATA_waitData(const ATA_DISK *disk) {
 	return false;
 }
 
-bool ATA_read(const ATA_DISK *disk, uint32_t startLBA, uint32_t sectorCount, void *const buf) {
+bool ATA_read(const ATA_disk *disk, uint32_t startLBA, uint32_t sectorCount, void *const buf) {
 	if (sectorCount == 0 || sectorCount > 256) return false;
 	if (startLBA > 0xFFFFFFF) return false;
 	if (!ATA_checkBusy(disk)) return false;

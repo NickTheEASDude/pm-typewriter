@@ -29,8 +29,8 @@ typedef struct {
 	uint16_t ctrlBase;
 	bool isSlave;
 	uint32_t sectorCount;
-} ATA_DISK;
+} ATA_disk;
 
-bool ATA_read(const ATA_DISK *disk, uint32_t startLBA, uint32_t sectorCount, void *const buf);
+bool ATA_read(const ATA_disk *disk, uint32_t startLBA, uint32_t sectorCount, void *const buf);
 
 #endif

@@ -132,3 +132,23 @@ void ksetCursor(const char direction) {
 	kputs("\x1b[", DEVICE_SERIAL);
 	kputc(direction, DEVICE_SERIAL);
 }
+
+int kgetln(char *const buf, const size_t size, device_t input, device_t output) {
+	if (!size) return -1;
+	size_t length = 0;
+	while (length < size - 1) {
+		int character = kgetc(input);
+		if (character == '\b') {
+			if (length > 0) {
+				length--;
+				kputs("\b \b", output);
+			}
+		} else if (character == '\n' || (character >= ' ' && character <= '~')) {
+			buf[length++] = character;
+			kputc(character, output);
+			if (character == '\n') break;
+		}
+	}
+	buf[length] = 0;
+	return length;
+}

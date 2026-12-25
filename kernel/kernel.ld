@@ -27,8 +27,9 @@ SECTIONS {
 		. += 0x50000;
 		stackTop = .;
 	}
-	progLoad = 0x200000;
-	ASSERT(stackTop <= progLoad, "kernel overlaps program load area")
+	initLoad = 0x200000;
+	progLoad = 0x300000;
+	ASSERT(stackTop <= initLoad, "kernel overlaps program load area")
 	/DISCARD/ : {
 		*(.comment)
 		*(.note*)
