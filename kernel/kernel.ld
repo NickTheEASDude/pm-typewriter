@@ -15,18 +15,18 @@ SECTIONS {
 		*(.data .data.*)
 		. = ALIGN(512);
 	}
-	sectorCount = ABSOLUTE((. - 0x100000) / 512);
-	.bss : ALIGN(16) {
+	.bss (NOLOAD) : ALIGN(16) {
 		bssStart = .;
 		. = ALIGN(4);
 		*(.bss .bss.*)
 		*(COMMON)
 		bssEnd = .;
+		
+		. = ALIGN(16);
+		stack = .;
+		. += 0x100000;
+		stackTop = .;
 	}
-	. = ALIGN(16);
-	stack = .;
-	. += 0x100000;
-	stackTop = .;
 	/DISCARD/ : {
 		*(.comment)
 		*(.note*)

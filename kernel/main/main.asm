@@ -1,7 +1,6 @@
 bits	32
 global	kstart
 global	diskSize
-extern	sectorCount
 extern	cstart
 extern	stackTop
 extern	setupPIC
@@ -32,11 +31,7 @@ msg:	db	"Hello, world!",10
 msgLen:	equ	$-msg
 
 section	.text.start
-kstart:
-	jmp	short	entry
-diskSize:
-	dw	sectorCount
-entry:	lgdt	[gdtDesc]
+kstart:	lgdt	[gdtDesc]
 	jmp	far	08h:.reload
 .reload:
 	mov	ax,10h
