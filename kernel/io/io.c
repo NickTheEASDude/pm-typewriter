@@ -28,13 +28,15 @@ void kputc(const uint8_t character, device_t device) {
 	}
 }
 
-void kputs(const char *string, device_t device) {
+int kputs(const char *string, device_t device) {
 	int i = 0;
 	while (string[i])
 		kputc(string[i++], device);
+	return i;
 }
 
-static void kputiInternal(uint32_t num, int32_t width, uint8_t fill, uint8_t base, bool sign, bool caps, device_t device) {
+static int kputiInternal(uint32_t num, int32_t width, uint8_t fill, uint8_t base, bool sign, bool caps, device_t device) {
+	int count = 0;
 	char *characters = caps ? "0123456789ABCDEF" : "0123456789abcdef";
 	char buf[100];
 	int point = 99;
@@ -44,14 +46,23 @@ static void kputiInternal(uint32_t num, int32_t width, uint8_t fill, uint8_t bas
 		num /= base;
 	} while (num);
 	int length = 99 - point + sign;
-	if (sign && fill == '0') kputc('-', device);
-	while (width-- > length) kputc(fill, device);
-	if (sign && fill != '0') kputc('-', device);
-	kputs(buf + point, device);
+	if (sign && fill == '0') {
+		kputc('-', device);
+		count++;
+	}
+	while (width-- > length) {
+		kputc(fill, device);
+		count++;
+	}
+	if (sign && fill != '0') {
+		kputc('-', device);
+		count++;
+	}
+	return count + kputs(buf + point, device);
 }
 
-void kputi(uint32_t number, device_t device) {
-	kputiInternal(number, 0, ' ', 10, false, false, device);
+int kputi(uint32_t number, device_t device) {
+	return kputiInternal(number, 0, ' ', 10, false, false, device);
 }
 
 
@@ -85,13 +96,14 @@ __attribute__((format(printf, 2, 3))) int kprintf(device_t device, const char *r
 		switch (*format) {
 		case '%':
 			kputc('%', device);
+			count++;
 			break;
 		case 'd': {
 			int value = va_arg(args, int);
 			int32_t number = isShort ? (short) value : value;
 			bool sign = number < 0;
 			uint32_t absNumber = sign ? 0u - (uint32_t) number : (uint32_t) number;
-			kputiInternal(absNumber, width, fill, 10, sign, false, device);
+			count += kputiInternal(absNumber, width, fill, 10, sign, false, device);
 			break;
 		}
 		case 'u':
@@ -99,28 +111,32 @@ __attribute__((format(printf, 2, 3))) int kprintf(device_t device, const char *r
 		case 'X': {
 			unsigned int value = va_arg(args, unsigned int);
 			uint32_t number = isShort ? (unsigned short) value : value;
-			kputiInternal(number, width, fill, (*format != 'u' ? 16 : 10), false, *format == 'X', device);
+			count += kputiInternal(number, width, fill, (*format != 'u' ? 16 : 10), false, *format == 'X', device);
 			break;
 		}
 		case 'c': {
 			char character = (char) va_arg(args, int);
 			kputc(character, device);
+			count++;
 			break;
 		}
 		case 's': {
 			const char *string = va_arg(args, const char *);
-			kputs(string ? string : "(null)", device);
+			count += kputs(string ? string : "(null)", device);
 			break;
 		}
 		default:
-			while (formatStart < format) kputc(*formatStart++, device);
-			if (*format) kputc(*format, device);
+			while (formatStart < format) {
+				kputc(*formatStart++, device);
+				count++;
+			}
+			if (*format) {
+				kputc(*format, device);
+				count++;
+			}
 			break;
 		}
-		if (*format) {
-			format++;
-			count++;
-		}
+		if (*format) format++;
 	}
 	va_end(args);
 	return count;
