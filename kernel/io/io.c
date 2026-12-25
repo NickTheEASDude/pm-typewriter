@@ -102,11 +102,7 @@ int kgetc(device_t device) {
 	uint32_t flags;
 	asm volatile ("pushf; pop %0; cli" : "=r" (flags) :: "memory");
 	for (;;) {
-		bool haveChar;
-		if (device == DEVICE_ALL)
-			haveChar = kgetcInternal(DEVICE_SERIAL, &character) || kgetcInternal(DEVICE_PS2, &character);
-		else
-			haveChar = kgetcInternal(device, &character);
+		bool haveChar = kgetcInternal(device, &character);
 		bufResume();
 		if (haveChar)
 			break;

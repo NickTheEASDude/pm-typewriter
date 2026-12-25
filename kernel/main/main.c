@@ -15,6 +15,8 @@
 
 intrbuf_t sCharBuf;
 intrbuf_t vScanBuf;
+device_t deviceInput = CONSOLE_INPUT;
+device_t deviceOutput = CONSOLE_OUTPUT;
 
 void cstart(void) {
 	sCharBuf.head = 0;
@@ -26,8 +28,8 @@ void cstart(void) {
 	kputs("Hellorld!\n", DEVICE_ALL);
 	
 	for (;;) {
-		int receivedChar = kgetc(DEVICE_ALL);
-		if (receivedChar == '\b') kputs("\b \b", DEVICE_ALL);
-		else kputc(receivedChar, DEVICE_ALL);
+		int receivedChar = kgetc(deviceInput);
+		if (receivedChar == '\b') kputs("\b \b", deviceOutput);
+		else kputc(receivedChar, deviceOutput);
 	}
 }

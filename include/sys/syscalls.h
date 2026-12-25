@@ -8,8 +8,8 @@
 
 
 typedef enum {
-	SYS_INPUT, // (char *const buf, const size_t size, const device_t device);
-	SYS_OUTPUT // (const char *buf, const size_t count, const device_t device);
+	SYS_INPUT, // (char *const buf, const size_t size);
+	SYS_OUTPUT // (const char *buf, const size_t count);
 } syscall_t;
 
 

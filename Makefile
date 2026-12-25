@@ -1,12 +1,16 @@
 EXTRA_QEMUFLAGS ?=
 EXTRA_BOCHSFLAGS ?=
+EXTRA_NASMFLAGS ?=
+EXTRA_CFLAGS ?=
 export
 GLOBAL_INC = $(abspath $(dir $(lastword $(MAKEFILE_LIST))))/include
 QEMU_I386 := qemu-system-i386
-NASMFLAGS := -I$(CURDIR)/include -f elf -g -F dwarf
+NASMFLAGS = -I$(CURDIR)/include -f elf -g -F dwarf
+NASMFLAGS += $(EXTRA_NASMFLAGS)
 TRUNCATE := truncate
 OBJCOPY := objcopy
 CFLAGS = -I$(GLOBAL_INC) -MMD -MP -Wall -Wextra -g -m32 -ffreestanding -nostdlib -fno-pie -fno-pic -fno-builtin -fno-stack-protector -mgeneral-regs-only -fno-tree-loop-distribute-patterns
+CFLAGS += $(EXTRA_CFLAGS)
 BOCHS := bochs
 TOUCH := touch
 MCOPY := mcopy
@@ -16,7 +20,7 @@ CAT := cat
 DD := dd
 
 DEPS := boot/boot.bin stage2/stage2.bin kernel/kernel.bin
-.PHONY: all clean run debug FORCE
+.PHONY: all clean depclean run debug force
 
 all: $(DEPS) disk.img
 
@@ -28,6 +32,8 @@ clean:
 		$(MAKE) -C $$dir clean; \
 	\
 	done
+
+depclean: clean
 	$(RM) disk.img
 	$(RM) disk.img.tmp
 
