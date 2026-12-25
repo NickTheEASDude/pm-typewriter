@@ -25,7 +25,8 @@ void cstart(void) {
 	vScanBuf.head = 0;
 	vScanBuf.tail = 0;
 	vScanBuf.inhibit = false;
-	kputs("Hellorld!\n", deviceOutput);
+	kprintf(deviceOutput, "Test string %d %hd %u %X %c %s %%\n", INT32_MIN, -65535, -1, 65535, 48, "Hellorld!");
+	kprintf(deviceOutput, "[%5d] [%05d] [%08x] [%1d]\n", -42, -42, 0xBEEF, 12345);
 	static const ATA_disk ata0 = { ATA_PRIMARY, ATA_PRIMARY_DCD, false, 0 };
 	static const disk_t bootDisk = { DISK_ATA, &ata0 };
 	static FAT_volume bootVolume;

@@ -5,9 +5,11 @@
 #include "kernel/ps2.h"
 #include "kernel/ringbuf.h"
 #include "kernel/globals.h"
+#include "kernel/memory.h"
 #include "sys/device.h"
 #include <stdint.h>
 #include <stdbool.h>
+#include <stdarg.h>
 
 void kputc(const uint8_t character, device_t device) {
 	switch (device) {
@@ -32,15 +34,96 @@ void kputs(const char *string, device_t device) {
 		kputc(string[i++], device);
 }
 
-void kputi(unsigned int number, device_t device) {
+static void kputiInternal(uint32_t num, int32_t width, uint8_t fill, uint8_t base, bool sign, bool caps, device_t device) {
+	char *characters = caps ? "0123456789ABCDEF" : "0123456789abcdef";
 	char buf[100];
-	buf[99] = 0;
-	int point = 98;
+	int point = 99;
+	buf[point] = 0;
 	do {
-		buf[point--] = (number % 10) + 48;
-		number /= 10;
-	} while (number > 0);
-	kputs(buf + point + 1, device);
+		buf[--point] = characters[num % base];
+		num /= base;
+	} while (num);
+	int length = 99 - point + sign;
+	if (sign && fill == '0') kputc('-', device);
+	while (width-- > length) kputc(fill, device);
+	if (sign && fill != '0') kputc('-', device);
+	kputs(buf + point, device);
+}
+
+void kputi(uint32_t number, device_t device) {
+	kputiInternal(number, 0, ' ', 10, false, false, device);
+}
+
+
+
+__attribute__((format(printf, 2, 3))) int kprintf(device_t device, const char *restrict format, ...) {
+	va_list args;
+	va_start(args, format);
+	uint32_t count = 0;
+	while (*format) {
+		if (*format != '%') {
+			kputc(*format++, device);
+			continue;
+		}
+		const char *formatStart = format++;
+		bool zeroPad = false, isShort = false;
+		uint32_t width = 0;
+		if (*format == '0') {
+			zeroPad = true;
+			format++;
+		}
+
+		while (*format >= '0' && *format <= '9')
+			width = width * 10 + (*format++ - '0');
+
+		if (*format == 'h') {
+			isShort = true;
+			format++;
+		}
+
+		uint8_t fill = zeroPad ? '0' : ' ';
+		switch (*format) {
+		case '%':
+			kputc('%', device);
+			break;
+		case 'd': {
+			int value = va_arg(args, int);
+			int32_t number = isShort ? (short) value : value;
+			bool sign = number < 0;
+			uint32_t absNumber = sign ? 0u - (uint32_t) number : (uint32_t) number;
+			kputiInternal(absNumber, width, fill, 10, sign, false, device);
+			break;
+		}
+		case 'u':
+		case 'x':
+		case 'X': {
+			unsigned int value = va_arg(args, unsigned int);
+			uint32_t number = isShort ? (unsigned short) value : value;
+			kputiInternal(number, width, fill, (*format != 'u' ? 16 : 10), false, *format == 'X', device);
+			break;
+		}
+		case 'c': {
+			char character = (char) va_arg(args, int);
+			kputc(character, device);
+			break;
+		}
+		case 's': {
+			const char *string = va_arg(args, const char *);
+			kputs(string ? string : "(null)", device);
+			break;
+		}
+		default:
+			while (formatStart < format) kputc(*formatStart++, device);
+			if (*format) kputc(*format, device);
+			break;
+		}
+		if (*format) {
+			format++;
+			count++;
+		}
+	}
+	va_end(args);
+	return count;
 }
 
 static char serialDecode(uint8_t byte) {

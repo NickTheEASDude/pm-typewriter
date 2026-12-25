@@ -1,4 +1,6 @@
-DEPS := main/main.o interrupts/interrupts.a hw/hw.a memory/memory.a io/io.a syscalls/syscalls.a fs/fs.a progctl/progctl.a
+DEPS := main/main.o interrupts/interrupts.a hw/hw.a memory/memory.a \
+	io/io.a syscalls/syscalls.a fs/fs.a progctl/progctl.a \
+	panic/panic.a
 .PHONY: all clean FORCE
 
 all: kernel.bin
