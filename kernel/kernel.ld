@@ -26,7 +26,6 @@ SECTIONS {
 		stack = .;
 		. += 0x50000;
 		stackTop = .;
-		. += 0x500;
 	}
 	progLoad = 0x200000;
 	ASSERT(stackTop <= progLoad, "kernel overlaps program load area")

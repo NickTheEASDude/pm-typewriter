@@ -20,7 +20,7 @@ CAT := cat
 DD := dd
 
 DEPS := boot/boot.bin stage2/stage2.bin kernel/kernel.bin
-.PHONY: all clean depclean run debug force
+.PHONY: all clean depclean run debug FORCE
 
 all: $(DEPS) disk.img
 
