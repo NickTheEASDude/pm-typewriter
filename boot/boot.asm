@@ -27,7 +27,7 @@ start16:
 
 disk:	db	10h
 	db	0
-	dw	15
+	dw	4
 	dw	7E00h
 	dw	0
 	dd	01

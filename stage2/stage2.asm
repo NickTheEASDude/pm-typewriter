@@ -7,38 +7,10 @@ org	7E00h
 
 start16:mov	BYTE[bootDsk],dl
 	mov	ax,2401h
-	int	15h          ; enable A20 line (if it wasn't already)
-	call	unrealEnable ; enter unreal mode (to access high memory)
-	mov	dl,BYTE[bootDsk]
-	mov	cx,1
-	call	dskRead
-	call	unrealEnable ; BIOS interrupts might screw up unreal mode
-	mov	esi,BUF+2
-	mov	ax,WORD[esi]
-	mov	WORD[sectors],ax
-.loop:	mov	ax,WORD[sectors]
-	or	ax,ax
-	jz	.done
-	cmp	ax,CHK
-	jbe	.load
-	mov	ax,CHK
-.load:	mov	WORD[chunk],ax
-	mov	dl,BYTE[bootDsk]
-	mov	cx,ax
-	call	dskRead
-	call	unrealEnable
-	movzx	ecx,WORD[chunk]
-	shl	ecx,7
-	mov	esi,BUF
-	mov	edi,DWORD[kernDst]
-	cld
-	a32	rep	movsd
-	mov	DWORD[kernDst],edi
-	movzx	eax,WORD[chunk]
-	add	DWORD[diskPacket.lba],eax
-	sub	WORD[sectors],ax
-	jmp	.loop
-.done:	cli
+	int	15h           ; enable A20 line (if it wasn't already)
+	call	unrealEnable  ; enter unreal mode (to access high memory)
+	call	loadKernelFAT ; Load kernel binary from FAT filesystem on boot disk
+	cli
 	lgdt	[gdtDesc]
 	mov	eax,cr0
 	or	al,1
@@ -54,11 +26,13 @@ start32:mov	ax,10h
 	mov	ss,ax
 	mov	esp,7E00h
 	jmp	DEST
-	
 
 
-%include	"disk.asm"
 %include	"unreal.asm"
+%include	"disk.asm"
+%include	"fat.asm"
+%include	"pmsg.asm"
+
 
 gdt:	dq	0      ; entry 0 is always null
 
@@ -93,4 +67,4 @@ diskPacket:
 .buf:	dw	0h,1000h ; Offset:segment of buffer to load to
 .lba:	dq	16       ; LBA to start reading from
 
-times	(512*15)-($-start16)	db 0	; pad to 15 sectors
+times	(512*4)-($-start16)	db 0	; pad to 4 sectors

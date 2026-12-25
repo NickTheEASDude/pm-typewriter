@@ -35,12 +35,11 @@ disk.img: $(DEPS)
 	test $$(stat -c %s kernel/kernel.bin) -le $$((112 * 512))
 	@test -f $@ || echo "gen disk.img"
 	@test -f $@ || $(TRUNCATE) -s 100M $@.tmp
-	@test -f $@ || $(MKFS) -t fat -F 16 -R 128 $@.tmp 
+	@test -f $@ || $(MKFS) -t fat -F 16 -R 5 $@.tmp 
 	@test -f $@ || mv $@.tmp $@
 	$(DD) if=boot/boot.bin of=$@ bs=1 count=3 conv=notrunc
 	$(DD) if=boot/boot.bin of=$@ bs=1 skip=62 seek=62 conv=notrunc
 	$(DD) if=stage2/stage2.bin of=$@ bs=512 seek=1 conv=notrunc
-	$(DD) if=kernel/kernel.bin of=$@ bs=512 seek=16 conv=notrunc
 	$(MCOPY) -o -i $@ kernel/kernel.bin ::KERNEL.BIN
 	$(TOUCH) $@
 
