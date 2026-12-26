@@ -30,8 +30,6 @@ gdtDesc:dw	gdtDesc - gdt - 1
 msg:	db	"Hello, world!",10
 msgLen:	equ	$-msg
 
-mmapAddr:dd	0
-
 section	.text.start
 kstart:	lgdt	[gdtDesc]
 	jmp	far	08h:.reload

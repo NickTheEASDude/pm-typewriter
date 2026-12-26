@@ -4,26 +4,19 @@
 #include "kernel/hw.h"
 #include "kernel/ps2.h"
 #include "kernel/ringbuf.h"
+#include "kernel/progctl.h"
 #include "kernel/globals.h"
+#include "kernel/memory.h"
 #include "sys/device.h"
 #include "kernel/ata.h"
 #include "kernel/disk.h"
 #include "kernel/fat.h"
-#include "kernel/memory.h"
-#include "kernel/progctl.h"
 #include <stdint.h>
 
 intrbuf_t sCharBuf;
 intrbuf_t vScanBuf;
 device_t deviceInput = CONSOLE_INPUT;
 device_t deviceOutput = CONSOLE_OUTPUT;
-
-struct __attribute__((packed)) memoryMap {
-	uint64_t baseAddress;
-	uint64_t regionLength;
-	uint32_t regionType;
-	uint32_t acpiAttributes;
-};
 
 _Noreturn void cstart(struct memoryMap *map, uint32_t mapLength) {
 	sCharBuf.head = 0;
