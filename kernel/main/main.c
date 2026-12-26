@@ -7,6 +7,7 @@
 #include "kernel/progctl.h"
 #include "kernel/globals.h"
 #include "kernel/memory.h"
+#include "kernel/panic.h"
 #include "sys/device.h"
 #include "kernel/ata.h"
 #include "kernel/disk.h"
@@ -29,13 +30,8 @@ _Noreturn void cstart(struct memoryMap *map, uint32_t mapLength) {
 	static const ATA_disk ata0 = { ATA_PRIMARY, ATA_PRIMARY_DCD, false, 0 };
 	static const disk_t bootDisk = { DISK_ATA, &ata0 };
 	static FAT_volume bootVolume;
-	if (!FAT_mount(&bootVolume, &bootDisk)) kputs("Disk mount failed!\n", deviceOutput);
-	else if (!loadProgram(&bootVolume, "INIT    BIN")) kputs("Program load failed!\n", deviceOutput);
+	if (!FAT_mount(&bootVolume, &bootDisk)) panic("Failed to mount boot disk");
+	else if (!loadProgram(&bootVolume, "INIT    BIN")) panic("Failed to load init");
 	else callAddr((uint32_t) initLoad);
-	kputs("Entering loop\n", deviceOutput);
-	for (;;) {
-		char buf[256];
-		kgetln(buf, 256, deviceInput, deviceOutput);
-		kputs(buf, deviceOutput);
-	}
+	panic("Init program exited");
 }

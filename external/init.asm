@@ -3,9 +3,7 @@ bits	32
 
 _start:	push	ebp
 	mov	ebp,esp
-	push	ebx
-	push	esi
-	mov	eax,0
+.top:	mov	eax,0
 	lea	ebx,[msgBuf]
 	mov	ecx,256
 	int	80h
@@ -19,11 +17,7 @@ _start:	push	ebp
 .done:	mov	eax,1
 	lea	ebx,[msgBuf]
 	int	80h
-	pop	esi
-	pop	ebx
-	mov	eax,0
-	leave
-	ret
+	jmp	.top
 
 
 

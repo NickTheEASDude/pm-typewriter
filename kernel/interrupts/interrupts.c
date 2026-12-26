@@ -3,6 +3,7 @@
 #include "kernel/io.h"
 #include "kernel/hw.h"
 #include "kernel/registers.h"
+#include "kernel/panic.h"
 #include "kernel/syscalls.h"
 #include <stdint.h>
 #include <stdbool.h>
@@ -16,37 +17,37 @@ extern intrbuf_t vScanBuf;
 CL_INTR uint8_t cpuException(register_t *const registers, const uint8_t exceptionNumber) {
 	switch (exceptionNumber) {
 	case 0: // division exception, fatal
-		kputs("FATAL: CPU Exception (division error), halting system.\n", DEVICE_ALL);
+		dumpRegisters("CPU Exception (division error)", registers);
 		return 1;
 	case 2: // NMI, fatal for now
-		kputs("FATAL: CPU Exception (NMI interrupt), halting system.\n", DEVICE_ALL);
+		dumpRegisters("CPU Exception (NMI interrupt)", registers);
 		return 1;
 	case 4: // overflow exception
 		kputs("ERROR: CPU Exception (overflow error), skipping.\n", DEVICE_ALL);
 		break;
 	case 6: // invalid opcode, fatal
-		kputs("FATAL: CPU Exception (invalid opcode), halting system.\n", DEVICE_ALL);
+		dumpRegisters("CPU Exception (invalid opcode)", registers);
 		return 1;
 	case 7: // no fpu, fatal in this case
-		kputs("FATAL: Attempt to use FPU, none available, halting system.\n", DEVICE_ALL);
+		dumpRegisters("Attempt to use FPU, none available", registers);
 		return 1;
 	case 8: // double fault, fatal
-		kputs("FATAL: CPU Exception (double fault), halting system.\n", DEVICE_ALL);
+		dumpRegisters("CPU Exception (double fault)", registers);
 		return 1;
 	case 11: // segment not present, fatal
-		kputs("FATAL: CPU Exception (segment not present), halting system.\n", DEVICE_ALL);
+		dumpRegisters("CPU Exception (segment not present)", registers);
 		return 1;
 	case 12: // stack segment fault, fatal
-		kputs("FATAL: CPU Exception (stack segment fault), halting system.\n", DEVICE_ALL);
+		dumpRegisters("CPU Exception (stack segment fault)", registers);
 		return 1;
 	case 13: // general protection, fatal for now
-		kputs("FATAL: CPU Exception (general protection fault), halting system.\n", DEVICE_ALL);
+		dumpRegisters("CPU Exception (general protection fault)", registers);
 		return 1;
 	case 14: // page fault, fatal for now
-		kputs("FATAL: CPU Exception (page fault), halting system.\n", DEVICE_ALL);
+		dumpRegisters("CPU Exception (page fault)", registers);
 		return 1;
 	default: // everything else, always fatal
-		kputs("FATAL: Unhandled CPU Exception, halting system.\n", DEVICE_ALL);
+		dumpRegisters("Unhandled CPU Exception", registers);
 		return 1;
 	}
 	return 0;
