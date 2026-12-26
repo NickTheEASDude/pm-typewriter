@@ -8,6 +8,9 @@ org	7E00h
 start16:mov	BYTE[bootDsk],dl
 	mov	ax,2401h
 	int	15h           ; enable A20 line (if it wasn't already)
+	mov	si,500h
+	call	getMemoryMap  ; Get memory map 
+	mov	DWORD[mmapPtr],eax
 	call	unrealEnable  ; enter unreal mode (to access high memory)
 	call	loadKernelFAT ; Load kernel binary from FAT filesystem on boot disk
 	cli
@@ -24,6 +27,7 @@ start32:mov	ax,10h
 	mov	fs,ax
 	mov	gs,ax
 	mov	ss,ax
+	mov	esi,DWORD[mmapPtr]
 	mov	esp,7E00h
 	jmp	DEST
 
@@ -31,8 +35,11 @@ start32:mov	ax,10h
 %include	"unreal.asm"
 %include	"disk.asm"
 %include	"fat.asm"
+%include	"getmem.asm"
 %include	"pmsg.asm"
 
+
+mmapPtr:dd	0      ; buffer where pointer to memory map will be stored
 
 gdt:	dq	0      ; entry 0 is always null
 

@@ -18,7 +18,14 @@ intrbuf_t vScanBuf;
 device_t deviceInput = CONSOLE_INPUT;
 device_t deviceOutput = CONSOLE_OUTPUT;
 
-void cstart(void) {
+struct __attribute__((packed)) memoryMap {
+	uint64_t baseAddress;
+	uint64_t regionLength;
+	uint32_t regionType;
+	uint32_t acpiAttributes;
+};
+
+_Noreturn void cstart(struct memoryMap *map, uint32_t mapLength) {
 	sCharBuf.head = 0;
 	sCharBuf.tail = 0;
 	sCharBuf.inhibit = false;
@@ -30,7 +37,7 @@ void cstart(void) {
 	static const disk_t bootDisk = { DISK_ATA, &ata0 };
 	static FAT_volume bootVolume;
 	if (!FAT_mount(&bootVolume, &bootDisk)) kputs("Disk mount failed!\n", deviceOutput);
-	else if (!loadProgram(&bootVolume, "THING   BIN")) kputs("Program load failed!\n", deviceOutput);
+	else if (!loadProgram(&bootVolume, "INIT    BIN")) kputs("Program load failed!\n", deviceOutput);
 	else callAddr((uint32_t) initLoad);
 	kputs("Entering loop\n", deviceOutput);
 	for (;;) {
