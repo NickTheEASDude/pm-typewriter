@@ -3,6 +3,6 @@
 #include "kernel/registers.h"
 
 _Noreturn void panic(const char *msg);
-void dumpRegisters(const char *msg, register_t *registers);
+void dumpRegisters(const char *msg, const register_t *registers);
 
 #endif
