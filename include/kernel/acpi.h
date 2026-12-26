@@ -27,7 +27,7 @@ struct __attribute__((packed)) acpiTable {
 };
 
 struct __attribute__((packed)) MADT {
-	struct XSDT table;
+	struct acpiTable table;
 	uint32_t localAPICAddress;
 	uint32_t flags;
 };
