@@ -4,8 +4,8 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-bool loadProgram(const FAT_volume *vol, const char *name, uintptr_t *address);
-_Noreturn void execAddr(uintptr_t *address);
-int callAddr(uintptr_t *address);
+bool loadProgram(const FAT_volume *vol, const char *name, void *address);
+_Noreturn void execAddr(void *address);
+int callAddr(void *address);
 
 #endif
