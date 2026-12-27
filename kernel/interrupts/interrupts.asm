@@ -109,7 +109,7 @@ setupIDT:
 	addID	interrupt_%+i,32+i,0Eh
 %assign	i i+1
 %endrep
-	addID	interrupt_60h,80h,0Eh
+	addID	interrupt_60h,80h,0EEh ; int 80h is accessed from ring 3
 	lidt	DWORD[idtDesc]
 	pop	edi
 	pop	eax
