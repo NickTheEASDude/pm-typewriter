@@ -2,7 +2,8 @@
 bits	32
 org	PROGLOAD
 
-_start: mov	eax,1
+_start: mov	eax,DWORD[.msg]
+	mov	eax,1
 	lea	ebx,DWORD[.msg]
 	mov	ecx,.len
 	int	80h

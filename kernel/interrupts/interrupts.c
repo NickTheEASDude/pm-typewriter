@@ -5,46 +5,53 @@
 #include "kernel/registers.h"
 #include "kernel/panic.h"
 #include "kernel/syscalls.h"
+#include "kernel/globals.h"
 #include <stdint.h>
 #include <stdbool.h>
 
 #define CL_INTR __attribute__((section(".text.interrupts")))
 
-
-extern intrbuf_t sCharBuf;
-extern intrbuf_t vScanBuf;
+static void checkCS(const char *msg, register_t *const registers) {
+	if ((registers->cs & 3) == 3) {
+		kprintf(deviceOutput, "FATAL: %s, stopping program\n", msg);
+		registers->ebx = 130;
+		registers->eax = SYS_EXIT;
+		handleSyscall(registers); // this doesn't return
+	}
+	dumpRegisters(msg, registers);
+}
 
 CL_INTR uint8_t cpuException(register_t *const registers, const uint8_t exceptionNumber) {
 	switch (exceptionNumber) {
 	case 0: // division exception, fatal
-		dumpRegisters("CPU Exception (division error)", registers);
+		checkCS("CPU Exception (division error)", registers);
 		return 1;
-	case 2: // NMI, fatal for now
+	case 2: // NMI, always fatal
 		dumpRegisters("CPU Exception (NMI interrupt)", registers);
 		return 1;
 	case 4: // overflow exception
 		kputs("ERROR: CPU Exception (overflow error), skipping.\n", DEVICE_ALL);
 		break;
 	case 6: // invalid opcode, fatal
-		dumpRegisters("CPU Exception (invalid opcode)", registers);
+		checkCS("CPU Exception (invalid opcode)", registers);
 		return 1;
 	case 7: // no fpu, fatal in this case
-		dumpRegisters("Attempt to use FPU, none available", registers);
+		checkCS("CPU Exception (no FPU available)", registers);
 		return 1;
 	case 8: // double fault, fatal
 		dumpRegisters("CPU Exception (double fault)", registers);
 		return 1;
 	case 11: // segment not present, fatal
-		dumpRegisters("CPU Exception (segment not present)", registers);
+		checkCS("CPU Exception (segment not present)", registers);
 		return 1;
 	case 12: // stack segment fault, fatal
-		dumpRegisters("CPU Exception (stack segment fault)", registers);
+		checkCS("CPU Exception (stack segment fault)", registers);
 		return 1;
 	case 13: // general protection, fatal for now
-		dumpRegisters("CPU Exception (general protection fault)", registers);
+		checkCS("CPU Exception (general protection fault)", registers);
 		return 1;
 	case 14: // page fault, fatal for now
-		dumpRegisters("CPU Exception (page fault)", registers);
+		checkCS("CPU Exception (page fault)", registers);
 		return 1;
 	default: // everything else, always fatal
 		dumpRegisters("Unhandled CPU Exception", registers);

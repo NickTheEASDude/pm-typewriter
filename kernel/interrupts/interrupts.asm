@@ -25,8 +25,17 @@ exception_%1:
 	push	0
 %endif
 	pushad
+	push	ds
+	push	es
+	push	fs
+	push	gs
 	push	%1
-	lea	eax,[esp+4]
+	mov	ax,10h
+	mov	ds,ax
+	mov	es,ax
+	mov	fs,ax
+	mov	gs,ax
+	lea	eax,[esp+20]
 	push	eax
 	cld
 	call	cpuException
@@ -37,6 +46,10 @@ exception_%1:
 .loop:	hlt
 	jmp	.loop
 .return:
+	pop	gs
+	pop	fs
+	pop	es
+	pop	ds
 	popad
 	add	esp,4
 	iretd
@@ -46,8 +59,17 @@ exception_%1:
 interrupt_%1:
 	push	0
 	pushad
+	push	ds
+	push	es
+	push	fs
+	push	gs
 	push	%1
-	lea	eax,[esp+4]
+	mov	ax,10h
+	mov	ds,ax
+	mov	es,ax
+	mov	fs,ax
+	mov	gs,ax
+	lea	eax,[esp+20]
 	push	eax
 	cld
 	call	cpuInterrupt
@@ -59,6 +81,10 @@ interrupt_%1:
  %endif
 	out	PIC1_COMMAND,al
 %endif
+	pop	gs
+	pop	fs
+	pop	es
+	pop	ds
 	popad
 	add	esp,4
 	iretd
@@ -103,7 +129,7 @@ setupIDT:
 	addID	exception_%+i,i,0Eh
 %assign	i i+1
 %endrep
-
+	addID	exception_4,4,0EEh
 %assign	i 0
 %rep	16
 	addID	interrupt_%+i,32+i,0Eh
