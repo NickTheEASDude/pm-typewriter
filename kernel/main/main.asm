@@ -48,7 +48,7 @@ gdt:	dq	0      ; entry 0 is always null
 	db	0      ; base bits 31-24
 
 .entry5:	       ; task state selector entry
-	dw	104    ; limit bits 15-0
+	dw	103    ; limit bits 15-0
 	dw	0      ; TSS entry address bits 15-0
 	db	0      ; TSS entry address bits 23-16
 	db	89h    ; System segment, task state selector, ring 0, 32 bit, available
@@ -57,9 +57,6 @@ gdt:	dq	0      ; entry 0 is always null
 	
 gdtDesc:dw	gdtDesc-gdt-1 ; size of gdt minus 1
 	dd	gdt           ; offset of gdt
-
-msg:	db	"Hello, world!",10
-msgLen:	equ	$-msg
 
 section	.text.start
 kstart:	lgdt	[gdtDesc]
