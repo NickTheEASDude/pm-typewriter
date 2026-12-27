@@ -4,9 +4,6 @@ bits	32
 
 _start:	push	ebp
 	mov	ebp,esp
-	mov	eax,3
-	xor	ebx,ebx
-	int	80h
 	mov	eax,2
 	lea	ebx,[file]
 	mov	ecx,0
@@ -27,5 +24,5 @@ _start:	push	ebp
 	int	80h
 	jmp	.top
 
-file:	db	"prog.bin"
+file:	db	"prog.bin",0
 msgBuf:	times	256	db	0

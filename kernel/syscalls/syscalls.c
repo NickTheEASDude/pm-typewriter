@@ -39,7 +39,7 @@ uint32_t handleSyscall(register_t *const registers) {
 		}
 	} case SYS_EXECUTE: { // ebx = pointer to string, name of file
 			      // ecx = bool, whether to replace currect process
-		if (!registers->ecx && (void *) registers->eip >= PROGLOAD) return SYSRET_EADDRINUSE;
+		if ((void *) registers->eip >= PROGLOAD) return SYSRET_EADDRINUSE;
 		const int retVal = loadProgram(activeVol, (char *) registers->ebx, PROGLOAD);
 		if (retVal == 1) return SYSRET_ENOENT;
 		if (retVal == 2) return SYSRET_EDSKFAIL;
