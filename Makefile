@@ -27,7 +27,7 @@ NASM := nasm
 CAT := cat
 DD := dd
 
-.PHONY: all loaderUpdate kernelUpdate userUpdate loader kernel user clean depclean run debug FORCE user/FORCE
+.PHONY: all diskUpdate loaderUpdate kernelUpdate userUpdate loader kernel user clean depclean run debug FORCE user/FORCE
 
 LOADER_DEPS := boot/boot.bin stage2/stage2.bin
 KERNEL_DEPS := kernel/kernel.bin
@@ -35,7 +35,7 @@ USER_DEPS := user/FORCE
 
 ALL_DEPS := $(LOADER_DEPS) $(KERNEL_DEPS) $(USER_DEPS)
 
-all: loaderUpdate kernelUpdate userUpdate
+all: diskUpdate
 
 $(ALL_DEPS): FORCE
 	$(MAKE) -C $(dir $@)
@@ -48,7 +48,6 @@ clean:
 
 depclean: clean
 	$(RM) $(DISK_IMG)
-	$(RM) $(DISK_IMG).tmp
 
 
 $(DISK_IMG):
@@ -79,9 +78,11 @@ userUpdate: $(DISK_IMG) $(USER_DEPS)
 		$(MCOPY) -o -i $< $$a ::$$STRIPPED || exit 1; \
 	done
 
-loader: $(LOADER_DEPS) loaderUpdate
-kernel: $(KERNEL_DEPS) kernelUpdate
-user: $(USER_DEPS) userUpdate
+diskUpdate: loaderUpdate kernelUpdate userUpdate
+
+loader: $(LOADER_DEPS)
+kernel: $(KERNEL_DEPS)
+user: $(USER_DEPS)
 
 run: all
 	$(QEMU_I386) $(EXTRA_QEMUFLAGS) -m 100M -drive if=ide,format=raw,file=$(DISK_IMG) -boot c
