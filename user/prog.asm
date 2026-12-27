@@ -2,16 +2,12 @@
 bits	32
 org	PROGLOAD
 
-_start: mov	eax,DWORD[.msg]
-	mov	eax,1
+_start:	mov	eax,1 ; SYS_OUTPUT
 	lea	ebx,DWORD[.msg]
 	mov	ecx,.len
 	int	80h
-	mov	ebx,0DEADBEEFh
-	mov	esi,ebx
-	mov	edi,ebx
-	mov	ebp,ebx
-	mov	eax,3
+	
+	mov	eax,3 ; SYS_EXIT
 	xor	ebx,ebx
 	int	80h
 
