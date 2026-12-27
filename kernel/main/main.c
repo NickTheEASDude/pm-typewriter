@@ -19,8 +19,8 @@ intrbuf_t vScanBuf;
 device_t deviceInput = CONSOLE_INPUT;
 device_t deviceOutput = CONSOLE_OUTPUT;
 
-extern uintptr_t initCheck[];
-extern uintptr_t progCheck[];
+extern uint8_t initCheck[];
+extern uint8_t progCheck[];
 
 _Noreturn void cstart(struct memoryMap *map, uint32_t mapLength) {
 	
