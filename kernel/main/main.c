@@ -24,8 +24,8 @@ extern uintptr_t progCheck[];
 
 _Noreturn void cstart(struct memoryMap *map, uint32_t mapLength) {
 	
-	if ((uintptr_t) initCheck != INITLOAD) panic("Address for init load area doesn't match check value");
-	if ((uintptr_t) progCheck != PROGLOAD) panic("Address for program load area doesn't match check value");
+	if (initCheck != INITLOAD) panic("Address for init load area doesn't match check value");
+	if (progCheck != PROGLOAD) panic("Address for program load area doesn't match check value");
 	sCharBuf.head = 0;
 	sCharBuf.tail = 0;
 	sCharBuf.inhibit = false;
@@ -37,7 +37,7 @@ _Noreturn void cstart(struct memoryMap *map, uint32_t mapLength) {
 	static const disk_t bootDisk = { DISK_ATA, &ata0 };
 	static FAT_volume bootVolume;
 	if (!FAT_mount(&bootVolume, &bootDisk)) panic("Failed to mount boot disk");
-	else if (!loadProgram(&bootVolume, "init.bin")) panic("Failed to load init");
+	else if (!loadProgram(&bootVolume, "init.bin", INITLOAD)) panic("Failed to load init");
 	else callAddr(INITLOAD);
 	panic("Init program exited");
 }
