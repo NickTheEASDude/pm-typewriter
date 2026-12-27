@@ -8,8 +8,14 @@
 
 
 typedef enum {
-	SYS_INPUT, // (char *const buf, const size_t size);
-	SYS_OUTPUT // (const char *buf, const size_t count);
+	// size_t;
+	SYS_INPUT = 0,   // (char *const buf, const size_t size);
+	// size_t;
+	SYS_OUTPUT = 1,  // (const char *buf, const size_t count);
+	// int;
+	SYS_EXECUTE = 2, // (const char filename[13], const bool replace);
+	// _Noreturn void;
+	SYS_EXIT = 3     // (const int exitCode);
 } syscall_t;
 
 

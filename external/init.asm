@@ -1,4 +1,5 @@
-org 	200000h
+%include	"sys/memory.mac"
+org	PROGLOAD
 bits	32
 
 _start:	push	ebp

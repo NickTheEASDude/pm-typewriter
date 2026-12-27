@@ -7,7 +7,7 @@ TARGETS := $(patsubst %.asm, %.bin, $(SOURCES))
 all: $(TARGETS)
 
 %.bin: %.asm
-	$(NASM) -MD $@.d -MP -f bin -o $@ $<
+	$(NASM) $(USER_NASMFLAGS) -MD $@.d -MP -f bin -o $@ $<
 
 clean:
 	$(RM) *.bin *.d

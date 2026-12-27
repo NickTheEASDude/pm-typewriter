@@ -24,7 +24,26 @@ bool FAT_mount(FAT_volume *vol, const disk_t *disk) {
 	return true;
 }
 
-bool FAT_find(const FAT_volume *vol, const char name[12], FAT_dirEntry *file) {
+static bool FAT_convertName(const char *input, char output[static 12]) {
+	memset(output, ' ', 11);
+	output[11] = 0;
+	int index = 0, limit = 8;
+	for (; *input; input++) {
+		if (*input == '.') {
+			if (index == 0 || limit == 11) return false;
+			index = 8;
+			limit = 11;
+			continue;
+		}
+		if (index >= limit) return false;
+		output[index++] = (*input >= 'a' && *input <= 'z') ? *input - 32 : *input;
+	}
+	return index > 0;
+}
+
+bool FAT_find(const FAT_volume *vol, const char *name, FAT_dirEntry *file) {
+	char name83[12];
+	if (!FAT_convertName(name, name83)) return false;
 	uint8_t lbaData[512];
 	for (uint32_t lba = vol->rootDirStart; lba < vol->rootDirStart + vol->rootDirSectors; lba++) {
 		if (!diskRead(vol->disk, lba, 1, lbaData)) return false;
@@ -33,7 +52,7 @@ bool FAT_find(const FAT_volume *vol, const char name[12], FAT_dirEntry *file) {
 			const FAT_dirEntry *entry = &entries[index];
 			if (!entry->fileName[0]) return false;
 			if (entry->attributes & 0x18) continue;
-			if (memcmp(entry->fileName, name, 11) == 0) {
+			if (memcmp(entry->fileName, name83, 11) == 0) {
 				*file = *entry;
 				return true;
 			}

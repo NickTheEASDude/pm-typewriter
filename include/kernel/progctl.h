@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-bool loadProgram(const FAT_volume *vol, const char name[static 12]);
+bool loadProgram(const FAT_volume *vol, const char *name);
 _Noreturn void execAddr(uint32_t address);
 int callAddr(uint32_t address);
 

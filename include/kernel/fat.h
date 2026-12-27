@@ -47,7 +47,6 @@ typedef struct {
 } FAT_volume;
 
 bool FAT_mount(FAT_volume *vol, const disk_t *disk);
-bool FAT_find(const FAT_volume *vol, const char name[12], FAT_dirEntry *file);
+bool FAT_find(const FAT_volume *vol, const char *name, FAT_dirEntry *file);
 bool FAT_read(const FAT_volume *vol, const FAT_dirEntry *file, void *buf, size_t bufSize);
-
 #endif

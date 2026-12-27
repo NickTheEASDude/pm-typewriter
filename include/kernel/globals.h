@@ -19,7 +19,4 @@ extern intrbuf_t vScanBuf;
 extern device_t deviceInput;
 extern device_t deviceOutput;
 
-extern uint8_t initLoad[];
-extern uint8_t progLoad[];
-
 #endif

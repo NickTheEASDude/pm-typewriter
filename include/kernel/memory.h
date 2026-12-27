@@ -1,5 +1,6 @@
 #ifndef MEMORY_H
 #define MEMORY_H
+#include "sys/memory.h"
 #include <stdint.h>
 #include <stddef.h>
 

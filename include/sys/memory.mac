@@ -1,0 +1,7 @@
+%ifndef	SYS_MEMORY_MAC
+%define	SYS_MEMORY_MAC
+
+%define	INITLOAD	200000h
+%define	PROGLOAD	300000h
+
+%endif

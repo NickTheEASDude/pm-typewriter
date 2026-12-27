@@ -1,16 +1,22 @@
 EXTRA_QEMUFLAGS ?=
 EXTRA_BOCHSFLAGS ?=
-EXTRA_NASMFLAGS ?=
-EXTRA_CFLAGS ?=
 export
+KERNEL_NASMFLAGS ?=
+USER_NASMFLAGS ?=
+KERNEL_CFLAGS ?=
+USER_CFLAGS ?=
 GLOBAL_INC = $(abspath $(dir $(lastword $(MAKEFILE_LIST))))/include
 QEMU_I386 := qemu-system-i386
-NASMFLAGS = -I$(CURDIR)/include -f elf -g -F dwarf
-NASMFLAGS += $(EXTRA_NASMFLAGS)
+
+SHARED_NASMFLAGS := -I$(GLOBAL_INC)
+KERNEL_NASMFLAGS += $(SHARED_NASMFLAGS) -f elf -g -F dwarf
+USER_NASMFLAGS += $(SHARED_NASMFLAGS)
+
+SHARED_CFLAGS := -I$(GLOBAL_INC) -MMD -MP -Wall -Wextra -g -m32
+KERNEL_CFLAGS += $(SHARED_CFLAGS) -ffreestanding -nostdlib -fno-pie -fno-pic -fno-builtin -fno-stack-protector -mgeneral-regs-only -fno-tree-loop-distribute-patterns
+
 TRUNCATE := truncate
 OBJCOPY := objcopy
-CFLAGS = -I$(GLOBAL_INC) -MMD -MP -Wall -Wextra -g -m32 -ffreestanding -nostdlib -fno-pie -fno-pic -fno-builtin -fno-stack-protector -mgeneral-regs-only -fno-tree-loop-distribute-patterns
-CFLAGS += $(EXTRA_CFLAGS)
 BOCHS := bochs
 TOUCH := touch
 MCOPY := mcopy
