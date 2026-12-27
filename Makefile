@@ -14,6 +14,7 @@ USER_NASMFLAGS += $(SHARED_NASMFLAGS)
 
 SHARED_CFLAGS := -I$(GLOBAL_INC) -MMD -MP -Wall -Wextra -g -m32 -ffreestanding -nostdlib -fno-pie -fno-pic -fno-stack-protector -mgeneral-regs-only
 KERNEL_CFLAGS += $(SHARED_CFLAGS) -fno-builtin -fno-tree-loop-distribute-patterns
+USER_CFLAGS += $(SHARED_CFLAGS)
 
 TRUNCATE := truncate
 OBJCOPY := objcopy
