@@ -7,7 +7,7 @@ callAddr:
 	pushfd
 	push	DWORD[exitESP]
 	mov	DWORD[exitESP],esp
-	jmp	DWORD[esp+44]
+	call	DWORD[esp+44]
 .return:cld
 	pop	DWORD[exitESP]
 	mov	DWORD[esp+32],eax
