@@ -1,6 +1,7 @@
 #ifndef GLOBALS_H
 #define GLOBALS_H
 #include "kernel/ringbuf.h"
+#include "kernel/fat.h"
 #include "sys/device.h"
 
 #ifndef CONSOLE_INPUT
@@ -18,5 +19,7 @@ extern intrbuf_t vScanBuf;
 
 extern device_t deviceInput;
 extern device_t deviceOutput;
+
+extern FAT_volume *activeVol;
 
 #endif

@@ -1,19 +1,24 @@
-global	execAddr
 global	callAddr
+global	progExit
 
 section	.text
-execAddr:
-	jmp	[esp+4]
-
 callAddr:
-	push	ebp
-	mov	ebp,esp
-	push	ebx
-	push	esi
-	push	edi
-	call	[ebp+8]
-	pop	edi
-	pop	esi
-	pop	ebx
-	leave
+	pushad
+	pushfd
+	push	DWORD[exitESP]
+	mov	DWORD[exitESP],esp
+	jmp	DWORD[esp+44]
+.return:cld
+	pop	DWORD[exitESP]
+	mov	DWORD[esp+32],eax
+	popfd
+	popad
 	ret
+	
+progExit:
+	mov	eax,DWORD[esp+4]
+	mov	esp,DWORD[exitESP]
+	jmp	callAddr.return
+
+section	.data
+exitESP:dd	0

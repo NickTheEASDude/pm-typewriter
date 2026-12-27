@@ -1,9 +1,16 @@
 %include	"sys/memory.mac"
-org	PROGLOAD
+org	INITLOAD
 bits	32
 
 _start:	push	ebp
 	mov	ebp,esp
+	mov	eax,3
+	xor	ebx,ebx
+	int	80h
+	mov	eax,2
+	lea	ebx,[file]
+	mov	ecx,0
+	int	80h
 .top:	mov	eax,0
 	lea	ebx,[msgBuf]
 	mov	ecx,256
@@ -20,6 +27,5 @@ _start:	push	ebp
 	int	80h
 	jmp	.top
 
-
-
+file:	db	"prog.bin"
 msgBuf:	times	256	db	0
