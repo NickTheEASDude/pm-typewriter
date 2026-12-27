@@ -1,5 +1,6 @@
 EXTRA_QEMUFLAGS ?=
 EXTRA_BOCHSFLAGS ?=
+DISK_IMG := disk.img
 export
 KERNEL_NASMFLAGS ?=
 USER_NASMFLAGS ?=
@@ -26,48 +27,65 @@ NASM := nasm
 CAT := cat
 DD := dd
 
-.PHONY: all clean depclean run debug FORCE external/FORCE
+.PHONY: all loaderUpdate kernelUpdate userUpdate loader kernel user clean depclean run debug FORCE user/FORCE
 
-DEPS := boot/boot.bin stage2/stage2.bin kernel/kernel.bin external/FORCE
+LOADER_DEPS := boot/boot.bin stage2/stage2.bin
+KERNEL_DEPS := kernel/kernel.bin
+USER_DEPS := user/FORCE
 
-all: $(DEPS) disk.img
+ALL_DEPS := $(LOADER_DEPS) $(KERNEL_DEPS) $(USER_DEPS)
 
-$(DEPS): FORCE
+all: loaderUpdate kernelUpdate userUpdate
+
+$(ALL_DEPS): FORCE
 	$(MAKE) -C $(dir $@)
 
 clean:
-	@for dir in $(dir $(DEPS)); do \
+	@for dir in $(dir $(ALL_DEPS)); do \
 		$(MAKE) -C $$dir clean; \
 	\
 	done
 
 depclean: clean
-	$(RM) disk.img
-	$(RM) disk.img.tmp
+	$(RM) $(DISK_IMG)
+	$(RM) $(DISK_IMG).tmp
 
-disk.img: $(DEPS)
+
+$(DISK_IMG):
+	$(TRUNCATE) -s 100M $@
+	$(MKFS) -t fat -F 16 -R 5 -n "BLTOS" $@
+
+loaderUpdate: $(DISK_IMG) $(LOADER_DEPS)
+	$(DD) if=boot/boot.bin of=$< bs=1 count=3 conv=notrunc
+	$(DD) if=boot/boot.bin of=$< bs=1 skip=62 seek=62 conv=notrunc
+	$(DD) if=stage2/stage2.bin of=$< bs=512 seek=1 conv=notrunc
+
+kernelUpdate: $(DISK_IMG) $(KERNEL_DEPS)
 	test $$(stat -c %s kernel/kernel.bin) -le $$((112 * 512))
-	@test -f $@ || echo "GEN	disk.img"
-	@test -f $@ || $(TRUNCATE) -s 100M $@.tmp
-	@test -f $@ || $(MKFS) -t fat -F 16 -R 5 $@.tmp 
-	@test -f $@ || mv $@.tmp $@
-	$(DD) if=boot/boot.bin of=$@ bs=1 count=3 conv=notrunc
-	$(DD) if=boot/boot.bin of=$@ bs=1 skip=62 seek=62 conv=notrunc
-	$(DD) if=stage2/stage2.bin of=$@ bs=512 seek=1 conv=notrunc
-	$(MCOPY) -o -i $@ kernel/kernel.bin ::KERNEL.BIN
-	@echo "COPY	external/*.bin"
-	@for a in $(wildcard external/*.bin); do \
+	@for a in $(KERNEL_DEPS); do \
 		STRIPPED=$${a##*/}; \
 		test -z $$STRIPPED && continue; \
 		test $${#STRIPPED} -gt 12 && continue; \
-		echo "$(MCOPY) -o -i $@ $$a ::$$STRIPPED"; \
-		$(MCOPY) -o -i $@ $$a ::$$STRIPPED; \
+		echo "$(MCOPY) -o -i $< $$a ::$$STRIPPED"; \
+		$(MCOPY) -o -i $< $$a ::$$STRIPPED || exit 1; \
 	done
-	$(TOUCH) $@
 
-run: disk.img
-	$(QEMU_I386) $(EXTRA_QEMUFLAGS) -m 100M -drive if=ide,format=raw,file=$< -boot c
+userUpdate: $(DISK_IMG) $(USER_DEPS)
+	@for a in $(wildcard user/*.bin); do \
+		STRIPPED=$${a##*/}; \
+		test -z $$STRIPPED && continue; \
+		test $${#STRIPPED} -gt 12 && continue; \
+		echo "$(MCOPY) -o -i $< $$a ::$$STRIPPED"; \
+		$(MCOPY) -o -i $< $$a ::$$STRIPPED || exit 1; \
+	done
+
+loader: $(LOADER_DEPS) loaderUpdate
+kernel: $(KERNEL_DEPS) kernelUpdate
+user: $(USER_DEPS) userUpdate
+
+run: all
+	$(QEMU_I386) $(EXTRA_QEMUFLAGS) -m 100M -drive if=ide,format=raw,file=$(DISK_IMG) -boot c
 	@reset
-debug: disk.img
+debug: all
 	cd bochs && $(BOCHS) $(EXTRA_BOCHSFLAGS) -dbg_gui
 FORCE:
