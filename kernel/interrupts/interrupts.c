@@ -1,4 +1,3 @@
-#include "kernel/memory.h"
 #include "kernel/ringbuf.h"
 #include "kernel/io.h"
 #include "kernel/hw.h"
@@ -21,6 +20,8 @@ static void checkCS(const char *msg, register_t *const registers) {
 	dumpRegisters(msg, registers);
 }
 
+
+// NOLINTNEXTLINE(misc-use-internal-linkage)
 CL_INTR uint8_t cpuException(register_t *const registers, const uint8_t exceptionNumber) {
 	switch (exceptionNumber) {
 	case 0: // division exception, fatal
@@ -60,6 +61,7 @@ CL_INTR uint8_t cpuException(register_t *const registers, const uint8_t exceptio
 	return 0;
 }
 
+// NOLINTNEXTLINE(misc-use-internal-linkage)
 CL_INTR void cpuInterrupt(register_t *const registers, const uint8_t interruptNumber) {
 	bool aboveHigh;
 	switch (interruptNumber) {

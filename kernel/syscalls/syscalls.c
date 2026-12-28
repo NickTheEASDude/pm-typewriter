@@ -38,7 +38,7 @@ uint32_t handleSyscall(register_t *const registers) {
 			return SYSRET_EINVALDEV;
 		}
 	} case SYS_EXECUTE: { // ebx = pointer to string, name of file
-			      // ecx = bool, whether to replace currect process
+			      // ecx = bool, whether to replace current process
 		if ((void *) registers->eip >= PROGLOAD) return SYSRET_EADDRINUSE;
 		const int retVal = loadProgram(activeVol, (char *) registers->ebx, PROGLOAD);
 		if (retVal == 1) return SYSRET_ENOENT;
@@ -48,7 +48,7 @@ uint32_t handleSyscall(register_t *const registers) {
 		asm volatile ("cli" ::: "memory");
 		return exitCode & 0xFF;
 	} case SYS_EXIT: { // ebx = return code
-		progExit(registers->ebx);
+		progExit((int) registers->ebx);
 	} default: { // Unimplemented
 		return SYSRET_ENOSYS;
 	}}

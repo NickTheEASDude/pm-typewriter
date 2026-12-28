@@ -10,12 +10,12 @@ GLOBAL_INC = $(abspath $(dir $(lastword $(MAKEFILE_LIST))))/include
 QEMU_I386 := qemu-system-i386
 
 SHARED_NASMFLAGS := -I$(GLOBAL_INC)
-KERNEL_NASMFLAGS += $(SHARED_NASMFLAGS) -f elf -g -F dwarf
-USER_NASMFLAGS += $(SHARED_NASMFLAGS)
+override KERNEL_NASMFLAGS += $(SHARED_NASMFLAGS) -f elf -g -F dwarf
+override USER_NASMFLAGS += $(SHARED_NASMFLAGS)
 
-SHARED_CFLAGS := -I$(GLOBAL_INC) -MMD -MP -Wall -Wextra -g -m32 -ffreestanding -nostdlib -fno-pie -fno-pic -fno-stack-protector -mgeneral-regs-only
-KERNEL_CFLAGS += $(SHARED_CFLAGS) -fno-builtin -fno-tree-loop-distribute-patterns
-USER_CFLAGS += $(SHARED_CFLAGS)
+SHARED_CFLAGS := -std=gnu11 -I$(GLOBAL_INC) -MMD -MP -Wall -Wextra -g -m32 -ffreestanding -nostdlib -fno-pie -fno-pic -fno-stack-protector -mgeneral-regs-only
+override KERNEL_CFLAGS += $(SHARED_CFLAGS) -fno-builtin -fno-tree-loop-distribute-patterns
+override USER_CFLAGS += $(SHARED_CFLAGS)
 
 TRUNCATE := truncate
 OBJCOPY := objcopy

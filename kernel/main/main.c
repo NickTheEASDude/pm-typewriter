@@ -1,17 +1,12 @@
-#include "kernel/io.h"
-#include "kernel/vga.h"
-#include "kernel/serial.h"
-#include "kernel/hw.h"
-#include "kernel/ps2.h"
 #include "kernel/ringbuf.h"
 #include "kernel/progctl.h"
 #include "kernel/globals.h"
 #include "kernel/memory.h"
 #include "kernel/panic.h"
-#include "sys/device.h"
 #include "kernel/ata.h"
 #include "kernel/disk.h"
 #include "kernel/fat.h"
+#include "sys/device.h"
 #include <stdint.h>
 
 intrbuf_t sCharBuf;
@@ -23,6 +18,7 @@ FAT_volume *activeVol;
 extern uint8_t initCheck[];
 extern uint8_t progCheck[];
 
+// NOLINTNEXTLINE(misc-use-internal-linkage)
 _Noreturn void cstart(struct memoryMap *map, uint32_t mapLength) {
 	if (initCheck != INITLOAD) panic("Address for init load area doesn't match check value");
 	if (progCheck != PROGLOAD) panic("Address for program load area doesn't match check value");

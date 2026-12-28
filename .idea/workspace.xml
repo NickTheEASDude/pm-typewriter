@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="BackendCodeEditorMiscSettings">
+    <option name="/Default/Housekeeping/FeatureSuggestion/FeatureSuggestionManager/DisabledSuggesters/=SwitchToGoToActionSuggester/@EntryIndexedValue" value="true" type="bool" />
+    <option name="/Default/Housekeeping/GlobalSettingsUpgraded/IsUpgraded/@EntryValue" value="true" type="bool" />
+    <option name="/Default/Housekeeping/OptionsDialog/SelectedPageId/@EntryValue" value="CppGeneralOptions" type="string" />
+  </component>
+  <component name="CMakeProjectFlavorService">
+    <option name="flavorId" value="CMakePlainProjectFlavor" />
+  </component>
+  <component name="CMakeRunConfigurationManager">
+    <generated>
+      <config projectName="pm-typewriter" targetName="FORCE" />
+      <config projectName="pm-typewriter" targetName="all" />
+      <config projectName="pm-typewriter" targetName="userUpdate" />
+      <config projectName="pm-typewriter" targetName="user" />
+      <config projectName="pm-typewriter" targetName="run" />
+      <config projectName="pm-typewriter" targetName="diskUpdate" />
+      <config projectName="pm-typewriter" targetName="kernelUpdate" />
+      <config projectName="pm-typewriter" targetName="loader" />
+      <config projectName="pm-typewriter" targetName="debug" />
+      <config projectName="pm-typewriter" targetName="loaderUpdate" />
+      <config projectName="pm-typewriter" targetName="kernel" />
+      <config projectName="pm-typewriter" targetName="depclean" />
+    </generated>
+  </component>
+  <component name="CMakeSettings">
+    <configurations>
+      <configuration PROFILE_NAME="Debug" ENABLED="true" CONFIG_NAME="Debug" />
+    </configurations>
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="0e4291b2-7667-4488-bfb8-1154706995fb" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/kernel/hw/ata.c" beforeDir="false" afterPath="$PROJECT_DIR$/kernel/hw/ata.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/kernel/interrupts/interrupts.c" beforeDir="false" afterPath="$PROJECT_DIR$/kernel/interrupts/interrupts.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/kernel/main/main.c" beforeDir="false" afterPath="$PROJECT_DIR$/kernel/main/main.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/kernel/memory/memory.c" beforeDir="false" afterPath="$PROJECT_DIR$/kernel/memory/memory.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/kernel/panic/panic.c" beforeDir="false" afterPath="$PROJECT_DIR$/kernel/panic/panic.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/kernel/syscalls/syscalls.c" beforeDir="false" afterPath="$PROJECT_DIR$/kernel/syscalls/syscalls.c" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ClangdSettings">
+    <option name="formatViaClangd" value="false" />
+  </component>
+  <component name="ExternalProjectsData">
+    <projectState path="$PROJECT_DIR$">
+      <ProjectState />
+    </projectState>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;NickTheEASDude&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;git@github.com:NickTheEASDude/pm-typewriter.git&quot;,
+    &quot;accountId&quot;: &quot;c1049a67-d566-4dbb-bced-6c2784761a47&quot;
+  }
+}</component>
+  <component name="MacroExpansionManager">
+    <option name="directoryName" value="SHQ03zvy" />
+  </component>
+  <component name="MakefileLocalSettings">
+    <option name="availableProjects">
+      <map>
+        <entry>
+          <key>
+            <ExternalProjectPojo>
+              <option name="name" value="pm-typewriter" />
+              <option name="path" value="$PROJECT_DIR$" />
+            </ExternalProjectPojo>
+          </key>
+          <value>
+            <list>
+              <ExternalProjectPojo>
+                <option name="name" value="pm-typewriter" />
+                <option name="path" value="$PROJECT_DIR$" />
+              </ExternalProjectPojo>
+            </list>
+          </value>
+        </entry>
+      </map>
+    </option>
+    <option name="projectSyncType">
+      <map>
+        <entry key="$PROJECT_DIR$" value="RE_IMPORT" />
+      </map>
+    </option>
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0000000000009681" />
+      <entry key="MS500" value="1.003955292216213" />
+      <entry key="S2" value="1.2507955946273763" />
+      <entry key="S5" value="1.58701383608505" />
+      <entry key="S10" value="1.9194811234874365" />
+      <entry key="S30" value="4.031213176401662" />
+      <entry key="S60" value="7.242754005099634" />
+      <entry key="M2" value="16.081768746717326" />
+      <entry key="M5" value="56.255371841054874" />
+      <entry key="M10" value="118.0447419733052" />
+      <entry key="M15" value="158.8137144292659" />
+      <entry key="M30" value="218.97558218805838" />
+      <entry key="H1" value="259.4003850223823" />
+      <entry key="H2" value="282.92421727819914" />
+      <entry key="H4" value="295.6253286092321" />
+      <entry key="D1" value="306.7225198764312" />
+      <entry key="W1" value="308.67343980500306" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.12940811548023307" />
+      <entry key="MS500" value="0.666617777334327" />
+      <entry key="S2" value="1.1212199438981376" />
+      <entry key="S5" value="1.5155188798243435" />
+      <entry key="S10" value="1.8755919150739626" />
+      <entry key="S30" value="4.004769544962533" />
+      <entry key="S60" value="7.222464557551476" />
+      <entry key="M2" value="16.06558427440931" />
+      <entry key="M5" value="56.24153380809094" />
+      <entry key="M10" value="118.0333849098824" />
+      <entry key="M15" value="158.80434784398193" />
+      <entry key="M30" value="218.96962227546226" />
+      <entry key="H1" value="259.3969854911101" />
+      <entry key="H2" value="282.922396575931" />
+      <entry key="H4" value="295.62438574920344" />
+      <entry key="D1" value="306.7223580108814" />
+      <entry key="W1" value="308.6734165629065" />
+    </decayedShown>
+  </component>
+  <component name="Non-shared Debug Profiles">
+    <debug-profiles>
+      <debug-profile>
+        <option name="id" value="7bea9252-a072-4dd6-945a-da64c01393dc" />
+        <option name="type" value="gdb" />
+        <option name="name" value="gdb" />
+        <settings>
+          <option name="executable" value="gdb" />
+        </settings>
+      </debug-profile>
+    </debug-profiles>
+  </component>
+  <component name="ProjectApplicationVersion">
+    <option name="ide" value="CLion" />
+    <option name="majorVersion" value="2026" />
+    <option name="minorVersion" value="2.4.1" />
+    <option name="productBranch" value="Classic" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 6
+}</component>
+  <component name="ProjectId" id="3O5QyDwbAIrSR12AotuizhFKJbH" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;CidrDebugProfileConversion&quot;: &quot;true&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Native Application.all.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.RadMigrateCodeStyle&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/bltsandwich/Projects/pm-typewriter&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;CppGeneralOptionsId&quot;
+  }
+}</component>
+  <component name="RunManager" selected="Native Application.all">
+    <configuration default="true" type="CLionExternalRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true">
+      <method v="2">
+        <option name="CLION.EXTERNAL.BUILD" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="FORCE" type="CLionNativeAppRunConfigurationType" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="pm-typewriter" TARGET_NAME="FORCE" CONFIG_NAME="FORCE" version="1" RUN_TARGET_PROJECT_NAME="pm-typewriter" RUN_TARGET_NAME="FORCE">
+      <method v="2">
+        <option name="CLION.COMPOUND.BUILD" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="all" type="CLionNativeAppRunConfigurationType" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="pm-typewriter" TARGET_NAME="all" CONFIG_NAME="all" version="1" RUN_TARGET_PROJECT_NAME="pm-typewriter" RUN_TARGET_NAME="all">
+      <method v="2">
+        <option name="CLION.COMPOUND.BUILD" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="debug" type="CLionNativeAppRunConfigurationType" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="pm-typewriter" TARGET_NAME="debug" CONFIG_NAME="debug" version="1" RUN_TARGET_PROJECT_NAME="pm-typewriter" RUN_TARGET_NAME="debug">
+      <method v="2">
+        <option name="CLION.COMPOUND.BUILD" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="depclean" type="CLionNativeAppRunConfigurationType" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="pm-typewriter" TARGET_NAME="depclean" CONFIG_NAME="depclean" version="1" RUN_TARGET_PROJECT_NAME="pm-typewriter" RUN_TARGET_NAME="depclean">
+      <method v="2">
+        <option name="CLION.COMPOUND.BUILD" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="diskUpdate" type="CLionNativeAppRunConfigurationType" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="pm-typewriter" TARGET_NAME="diskUpdate" CONFIG_NAME="diskUpdate" version="1" RUN_TARGET_PROJECT_NAME="pm-typewriter" RUN_TARGET_NAME="diskUpdate">
+      <method v="2">
+        <option name="CLION.COMPOUND.BUILD" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="kernel" type="CLionNativeAppRunConfigurationType" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="pm-typewriter" TARGET_NAME="kernel" CONFIG_NAME="kernel" version="1" RUN_TARGET_PROJECT_NAME="pm-typewriter" RUN_TARGET_NAME="kernel">
+      <method v="2">
+        <option name="CLION.COMPOUND.BUILD" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="kernelUpdate" type="CLionNativeAppRunConfigurationType" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="pm-typewriter" TARGET_NAME="kernelUpdate" CONFIG_NAME="kernelUpdate" version="1" RUN_TARGET_PROJECT_NAME="pm-typewriter" RUN_TARGET_NAME="kernelUpdate">
+      <method v="2">
+        <option name="CLION.COMPOUND.BUILD" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="loader" type="CLionNativeAppRunConfigurationType" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="pm-typewriter" TARGET_NAME="loader" CONFIG_NAME="loader" version="1" RUN_TARGET_PROJECT_NAME="pm-typewriter" RUN_TARGET_NAME="loader">
+      <method v="2">
+        <option name="CLION.COMPOUND.BUILD" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="loaderUpdate" type="CLionNativeAppRunConfigurationType" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="pm-typewriter" TARGET_NAME="loaderUpdate" CONFIG_NAME="loaderUpdate" version="1" RUN_TARGET_PROJECT_NAME="pm-typewriter" RUN_TARGET_NAME="loaderUpdate">
+      <method v="2">
+        <option name="CLION.COMPOUND.BUILD" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="run" type="CLionNativeAppRunConfigurationType" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="pm-typewriter" TARGET_NAME="run" CONFIG_NAME="run" version="1" RUN_TARGET_PROJECT_NAME="pm-typewriter" RUN_TARGET_NAME="run">
+      <method v="2">
+        <option name="CLION.COMPOUND.BUILD" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="user" type="CLionNativeAppRunConfigurationType" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="pm-typewriter" TARGET_NAME="user" CONFIG_NAME="user" version="1" RUN_TARGET_PROJECT_NAME="pm-typewriter" RUN_TARGET_NAME="user">
+      <method v="2">
+        <option name="CLION.COMPOUND.BUILD" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="userUpdate" type="CLionNativeAppRunConfigurationType" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="pm-typewriter" TARGET_NAME="userUpdate" CONFIG_NAME="userUpdate" version="1" RUN_TARGET_PROJECT_NAME="pm-typewriter" RUN_TARGET_NAME="userUpdate">
+      <method v="2">
+        <option name="CLION.COMPOUND.BUILD" enabled="true" />
+      </method>
+    </configuration>
+    <list>
+      <item itemvalue="Native Application.all" />
+      <item itemvalue="Native Application.debug" />
+      <item itemvalue="Native Application.depclean" />
+      <item itemvalue="Native Application.diskUpdate" />
+      <item itemvalue="Native Application.FORCE" />
+      <item itemvalue="Native Application.kernel" />
+      <item itemvalue="Native Application.kernelUpdate" />
+      <item itemvalue="Native Application.loader" />
+      <item itemvalue="Native Application.loaderUpdate" />
+      <item itemvalue="Native Application.run" />
+      <item itemvalue="Native Application.user" />
+      <item itemvalue="Native Application.userUpdate" />
+    </list>
+  </component>
+  <component name="SelectedDebugProfileService"><![CDATA[{
+  "profileIdByStamp": [],
+  "modificationCount": 7
+}]]></component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="0e4291b2-7667-4488-bfb8-1154706995fb" name="Changes" comment="" />
+      <created>1798431202502</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1798431202502</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

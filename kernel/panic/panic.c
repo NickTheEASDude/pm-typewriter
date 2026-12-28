@@ -1,7 +1,6 @@
 #include "kernel/panic.h"
 #include "kernel/io.h"
 #include "kernel/registers.h"
-#include <stdint.h>
 
 void dumpRegisters(const char *msg, const register_t *registers) {
 	kprintf(DEVICE_ALL, "KERNEL PANIC: %s\n", msg);
