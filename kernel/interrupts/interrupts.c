@@ -2,6 +2,7 @@
 #include "kernel/ringbuf.h"
 #include "kernel/io.h"
 #include "kernel/hw.h"
+#include "kernel/ps2.h"
 #include "kernel/registers.h"
 #include "kernel/panic.h"
 #include "kernel/syscalls.h"
@@ -154,10 +155,7 @@ CL_INTR void cpuInterrupt(register_t *const registers, const uint8_t interruptNu
 	bool aboveHigh;
 	switch (interruptNumber) {
 	case 1: // ps2 keyboard
-		while (inb(0x64) & 1) {
-			const uint8_t scancode = inb(0x60);
-			ibufPush(&vScanBuf, scancode);
-		}
+		readPS2(&vScanBuf);
 		aboveHigh = ((vScanBuf.head - vScanBuf.tail) & (IBUF_SIZE - 1)) >= IBUF_SIZE - 32;
 		if (aboveHigh && !vScanBuf.inhibit) {
 			irqDisable(1);

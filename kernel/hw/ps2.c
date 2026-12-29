@@ -3,6 +3,7 @@
 #include "kernel/hw.h"
 #include "kernel/io.h"
 #include "kernel/scancodes.h"
+#include "kernel/ringbuf.h"
 #include "sys/device.h"
 #include <stdint.h>
 #include <stdbool.h>
@@ -35,9 +36,16 @@ static void ps2Write(uint8_t data) {
 	outb(0x60, data);
 }
 
-static uint8_t ps2Read(void) {
+static uint8_t ps2ReadInternal(void) {
 	while (!(inb(0x64) & 1));
 	return inb(0x60);
+}
+
+void readPS2(intrbuf_t *buf) {
+	while (inb(0x64) & 1) {
+		const uint8_t scancode = inb(0x60);
+		ibufPush(buf, scancode);
+	}
 }
 
 void setupPS2(void) {
@@ -47,10 +55,10 @@ void setupPS2(void) {
 		inb(0x60);
 
 	ps2CMD(0x20);
-	uint8_t config = ps2Read();
+	uint8_t config = ps2ReadInternal();
 	config &= 0b10111100;
 	ps2CMD(0xAA);
-	if (ps2Read() != 0x55) {
+	if (ps2ReadInternal() != 0x55) {
 		kputs("WARNING: PS/2 self-test failed, keyboard will not work.\n", DEVICE_ALL);
 		return;
 	}

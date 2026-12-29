@@ -191,6 +191,7 @@ static void bufResume(void) {
 	if (vScanBuf.inhibit && hasRoom(&vScanBuf)) {
 		irqEnable(1);
 		vScanBuf.inhibit = false;
+		readPS2(&vScanBuf);
 	}
 	if (sCharBuf.inhibit && hasRoom(&sCharBuf)) {
 		outb(0x3FC, inb(0x3FC) | 0x02);

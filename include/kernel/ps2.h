@@ -5,6 +5,7 @@
 #include <stdbool.h>
 
 void setupPS2(void);
+void readPS2(intrbuf_t *const buf);
 bool ps2ToChar(intrbuf_t *ringBuf, char *out);
 
 #endif

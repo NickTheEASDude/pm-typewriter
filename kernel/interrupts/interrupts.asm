@@ -115,7 +115,7 @@ setupPIC:
 	io_wait
 	pout	ICW4_8086,PIC2_DATA
 	io_wait
-	pout	0FFh,PIC1_DATA // We now mask both fully, because we're now using IO APIC
+	pout	0FFh,PIC1_DATA ; We now mask both fully, because we're now using IO APIC
 	pout	0FFh,PIC2_DATA
 	ret
 
