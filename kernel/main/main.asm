@@ -6,6 +6,7 @@ extern	cstart
 extern	stackTop
 extern	enableTSS
 extern	setupPIC
+extern	setupAPIC
 extern	setupUART
 extern	setupIDT
 extern	setupPS2
@@ -88,6 +89,7 @@ kstart:	lgdt	[gdtDesc]
 	call	setupPIC
 	call	setupUART
 	call	setupPS2
+	call	setupAPIC
 	call	setupIDT
 
 	sti

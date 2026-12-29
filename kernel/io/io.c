@@ -5,6 +5,7 @@
 #include "kernel/ps2.h"
 #include "kernel/ringbuf.h"
 #include "kernel/globals.h"
+#include "kernel/interrupts.h"
 #include "kernel/memory.h"
 #include "sys/device.h"
 #include <stdint.h>
@@ -188,7 +189,7 @@ static bool hasRoom(const intrbuf_t *buf) {
 
 static void bufResume(void) {
 	if (vScanBuf.inhibit && hasRoom(&vScanBuf)) {
-		outb(0x21, inb(0x21) & ~0x02);
+		irqEnable(1);
 		vScanBuf.inhibit = false;
 	}
 	if (sCharBuf.inhibit && hasRoom(&sCharBuf)) {

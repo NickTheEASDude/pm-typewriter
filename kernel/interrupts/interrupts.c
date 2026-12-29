@@ -1,3 +1,4 @@
+#include "kernel/interrupts.h"
 #include "kernel/ringbuf.h"
 #include "kernel/io.h"
 #include "kernel/hw.h"
@@ -5,10 +6,97 @@
 #include "kernel/panic.h"
 #include "kernel/syscalls.h"
 #include "kernel/globals.h"
+#include "kernel/acpi.h"
 #include <stdint.h>
 #include <stdbool.h>
 
 #define CL_INTR __attribute__((section(".text.interrupts")))
+
+static irq_t irqTable[16];
+static uintptr_t lapicAddress = 0;
+static uintptr_t ioapicAddress = 0;
+static uint32_t gsiBase = 0;
+
+static void ioapicWrite(const uintptr_t base, const uint8_t offset, const uint32_t value) {
+	*(volatile uint32_t *)(base) = offset;
+	*(volatile uint32_t *)(base + 0x10) = value;
+}
+
+static uint32_t ioapicRead(const uintptr_t base, const uint8_t offset) {
+	*(volatile uint32_t *)(base) = offset;
+	return *(volatile uint32_t *)(base + 0x10);
+}
+
+static void irqInit(uint8_t irq, uint32_t apicID) {
+	if (irq >= 16) return;
+	uint32_t ioapicData = 0;
+	uint16_t flags = irqTable[irq].flags;
+	uint8_t entry = irqTable[irq].GSI - gsiBase;
+	if ((flags & 3) == 3) ioapicData |= 0x2000; // bit 13
+	if ((flags & 12) == 12) ioapicData |= 0x8000; // bit 15
+	ioapicData |= irq + 0x20;
+	ioapicWrite(ioapicAddress, IOAPIC_REDTBL(entry) + 1, apicID << 24);
+	ioapicWrite(ioapicAddress, IOAPIC_REDTBL(entry), ioapicData);
+}
+
+void irqEnable(uint8_t irq) {
+	if (irq >= 16) return;
+	uint32_t entry = irqTable[irq].GSI - gsiBase;
+	uint32_t data = ioapicRead(ioapicAddress, IOAPIC_REDTBL(entry));
+	data &= ~0x10000;
+	ioapicWrite(ioapicAddress, IOAPIC_REDTBL(entry), data);
+}
+
+void irqDisable(uint8_t irq) {
+	if (irq >= 16) return;
+	uint32_t entry = irqTable[irq].GSI - gsiBase;
+	uint32_t data = ioapicRead(ioapicAddress, IOAPIC_REDTBL(entry));
+	data |= 0x10000;
+	ioapicWrite(ioapicAddress, IOAPIC_REDTBL(entry), data);
+}
+	
+
+void setupAPIC(void) {
+	struct XSDP *xsdp = findXSDP();
+	if (xsdp == NULL) panic("Could not find RSDP/XSDP");
+	struct MADT *madt = findTable(xsdp, "APIC");
+	if (madt == NULL) panic("Could not find Multiple APIC Description Table");
+	lapicAddress = madt->localAPICAddress;
+	
+	for (int index = 0; index < 16; index++) {
+		irqTable[index].GSI = index;
+		irqTable[index].flags = 0;
+	}
+	
+	for (uint32_t offset = 0; offset < madt->table.length - sizeof (struct MADT);) {
+		struct madtEntry *entry = (struct madtEntry *) &madt->entries[offset];
+		if (entry->recordLength < 2) break;
+		switch (entry->entryType) {
+		case 1: {
+			ioapicAddress = entry->ioAPIC.apicAddress;		
+			gsiBase = entry->ioAPIC.gsiBase;
+			break;
+		} case 2: {
+			if (entry->ioapicISO.irqSource < 16) {
+				irq_t *irqOverride = &irqTable[entry->ioapicISO.irqSource];
+				irqOverride->GSI = entry->ioapicISO.GSI;
+				irqOverride->flags = entry->ioapicISO.flags;
+			}
+			break;
+		}}
+		offset += entry->recordLength;
+	}
+	if (ioapicAddress == 0) panic("No I/O APIC detected");
+	outb(0x21, 0xFF);
+	outb(0xA1, 0xFF);
+	irqInit(1, 0);
+	irqInit(4, 0);
+	*(volatile uint32_t *)(lapicAddress + 0xF0) = 0x1FF;
+}
+
+void sendEOI(void) {
+	*(volatile uint32_t *)(lapicAddress + 0xB0) = 0;
+}
 
 static void checkCS(const char *msg, register_t *const registers) {
 	if ((registers->cs & 3) == 3) {
@@ -28,7 +116,7 @@ CL_INTR uint8_t cpuException(register_t *const registers, const uint8_t exceptio
 		checkCS("CPU Exception (division error)", registers);
 		return 1;
 	case 2: // NMI, always fatal
-		dumpRegisters("CPU Exception (NMI interrupt)", registers);
+		dumpRegisters("CPU Exception (NMI, possible hardware failure)", registers);
 		return 1;
 	case 4: // overflow exception
 		kputs("ERROR: CPU Exception (overflow error), skipping.\n", DEVICE_ALL);
@@ -72,7 +160,7 @@ CL_INTR void cpuInterrupt(register_t *const registers, const uint8_t interruptNu
 		}
 		aboveHigh = ((vScanBuf.head - vScanBuf.tail) & (IBUF_SIZE - 1)) >= IBUF_SIZE - 32;
 		if (aboveHigh && !vScanBuf.inhibit) {
-			outb(0x21, inb(0x21) | 0x02);
+			irqDisable(1);
 			vScanBuf.inhibit = true;
 		}
 		break;

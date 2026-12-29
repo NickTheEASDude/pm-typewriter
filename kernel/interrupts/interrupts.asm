@@ -6,6 +6,8 @@ global	setupPIC
 global	setupIDT
 extern	cpuException
 extern	cpuInterrupt
+extern	sendEOI
+
 %include	"kernel/pic.mac"
 
 %macro	addID	3
@@ -75,11 +77,7 @@ interrupt_%1:
 	call	cpuInterrupt
 	add	esp,8
 %if	%2 == 0
-	mov	al,20h
- %if	%1 > 7 && %1 < 16
-	out	PIC2_COMMAND,al
- %endif
-	out	PIC1_COMMAND,al
+	call	sendEOI
 %endif
 	pop	gs
 	pop	fs
@@ -117,7 +115,7 @@ setupPIC:
 	io_wait
 	pout	ICW4_8086,PIC2_DATA
 	io_wait
-	pout	0EDh,PIC1_DATA
+	pout	0FFh,PIC1_DATA // We now mask both fully, because we're now using IO APIC
 	pout	0FFh,PIC2_DATA
 	ret
 
@@ -136,6 +134,7 @@ setupIDT:
 %assign	i i+1
 %endrep
 	addID	interrupt_60h,80h,0EEh ; int 80h is accessed from ring 3
+	addID	spurious_0FFh,0FFh,0Eh ; for spurious interrupts from the APIC
 	lidt	DWORD[idtDesc]
 	pop	edi
 	pop	eax
@@ -159,3 +158,6 @@ section	.text.interrupts
 %endrep
 
 	INTERRUPT_ENTRY 60h,1 ; translates to 80h, this will be syscalls
+
+spurious_0FFh:
+	iret

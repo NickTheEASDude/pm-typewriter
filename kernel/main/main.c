@@ -3,11 +3,14 @@
 #include "kernel/globals.h"
 #include "kernel/memory.h"
 #include "kernel/panic.h"
+#include "kernel/acpi.h"
+#include "kernel/io.h"
 #include "kernel/ata.h"
 #include "kernel/disk.h"
 #include "kernel/fat.h"
 #include "sys/device.h"
 #include <stdint.h>
+#include <stddef.h>
 
 intrbuf_t sCharBuf;
 intrbuf_t vScanBuf;
