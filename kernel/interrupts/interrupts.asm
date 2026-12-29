@@ -135,7 +135,7 @@ setupIDT:
 %endrep
 	addID	interrupt_60h,80h,0EEh ; int 80h is accessed from ring 3
 	addID	spurious_0FFh,0FFh,0Eh ; for spurious interrupts from the APIC
-	lidt	DWORD[idtDesc]
+	lidt	[idtDesc]
 	pop	edi
 	pop	eax
 	ret
